@@ -103,7 +103,7 @@ The admin page **Kuba's 2FA → For Developers** contains copy-ready snippets, a
 
 ## Security model
 
-- The second factor is checked after the password, never instead of it. XML-RPC, REST and WP-CLI keep working through application passwords.
+- The second factor is checked after the password, never instead of it. Application passwords keep REST and XML-RPC integrations working; plain password authentication over XML-RPC is refused for accounts with 2FA, because that endpoint has no place to ask for the code.
 - The TOTP secret is encrypted with AES-256-GCM; a database dump alone does not produce working codes.
 - Static passwords use `wp_hash_password()`, backup codes use HMAC-SHA256 with the site salt.
 - The pending login lives in a transient plus an HttpOnly cookie: five minutes, five attempts, no secret in the URL.

@@ -20,11 +20,12 @@ $ErrorActionPreference = 'Stop'
 
 $plugin = Split-Path -Parent $PSScriptRoot
 $slug   = Split-Path -Leaf $plugin
+$version = (Select-String -Path (Join-Path $plugin "$slug.php") -Pattern 'Version:\s*([\d.]+)').Matches[0].Groups[1].Value
 
 if (-not $Output) {
     $downloads = Join-Path $env:USERPROFILE 'Downloads'
     $folder    = if (Test-Path $downloads) { $downloads } else { [System.IO.Path]::GetTempPath() }
-    $Output    = Join-Path $folder "$slug-0.1.0.zip"
+    $Output    = Join-Path $folder "$slug-$version.zip"
 }
 
 $version = (Select-String -Path (Join-Path $plugin "$slug.php") -Pattern 'Version:\s*([\d.]+)').Matches[0].Groups[1].Value

@@ -29,11 +29,65 @@ final class Auth {
 	private const MAX_TRIES = 5;
 	private const TRUST_DAYS = 90;
 
+	/**
+	 * Set by core when the current request authenticated with an application
+	 * password. Those are machine credentials and must not be blocked.
+	 */
+	private static $app_password_used = false;
+
 	public static function hooks(): void {
 		add_filter( 'authenticate', array( self::class, 'intercept' ), 30, 3 );
+		add_filter( 'authenticate', array( self::class, 'block_xmlrpc_auth' ), 31, 3 );
+		add_action( 'application_password_did_authenticate', array( self::class, 'mark_app_password' ), 10, 2 );
 		add_action( 'login_init', array( self::class, 'maybe_render_step' ) );
 		add_action( 'login_enqueue_scripts', array( self::class, 'login_styles' ) );
 		add_filter( 'login_message', array( self::class, 'login_notice' ) );
+	}
+
+	/**
+	 * Core fires this from its own authenticate callback (priority 20), before
+	 * our XML-RPC guard runs.
+	 *
+	 * @param \WP_User $user Authenticated user.
+	 * @param array    $item Application password row.
+	 */
+	public static function mark_app_password( $user, $item ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
+		self::$app_password_used = true;
+	}
+
+	/**
+	 * XML-RPC has no login screen, so a valid password there must not skip the
+	 * second factor. Application passwords keep working.
+	 *
+	 * @param \WP_User|\WP_Error|null $user     Result of the password check.
+	 * @param string                  $username Submitted login.
+	 * @param string                  $password Submitted password.
+	 * @return \WP_User|\WP_Error|null
+	 */
+	public static function block_xmlrpc_auth( $user, $username, $password ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
+		if ( ! $user instanceof \WP_User ) {
+			// Wrong password: leave the original error untouched, so the
+			// response does not reveal that the account uses 2FA.
+			return $user;
+		}
+
+		if ( ! defined( 'XMLRPC_REQUEST' ) || ! XMLRPC_REQUEST ) {
+			return $user;
+		}
+
+		if ( self::$app_password_used ) {
+			return $user;
+		}
+
+		if ( ! User::is_enabled( (int) $user->ID ) ) {
+			return $user;
+		}
+
+		return new \WP_Error(
+			'kuba2fa_xmlrpc_2fa',
+			__( 'This account uses two-factor authentication. Sign in through the login form, or use an application password.', 'kuba-2fa' ),
+			array( 'status' => 403 )
+		);
 	}
 
 	/**

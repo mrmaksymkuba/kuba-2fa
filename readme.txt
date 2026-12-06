@@ -4,7 +4,7 @@ Tags: two-factor authentication, 2fa, totp, login security, email code
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,7 +77,7 @@ Yes. Every string goes through the standard translation functions. The plugin sh
 
 = Does it support XML-RPC and the REST API? =
 
-Yes, via application passwords. The 2FA step applies to the interactive login form only, so integrations are not affected.
+Application passwords keep working: the REST API and XML-RPC integrations that use them are not affected. Password authentication over XML-RPC is refused for any account with 2FA enabled, because XML-RPC has nowhere to ask for the code. If your site does not need XML-RPC, disable it entirely — it is the widest password surface WordPress has.
 
 = Is the secret stored in plain text? =
 
@@ -88,6 +88,9 @@ No. The TOTP secret is encrypted before it is written to user meta.
 Some sites have no reliable email and users without phones. It is opt-in per user, and the UI states plainly that it is the weakest method.
 
 == Changelog ==
+
+= 0.1.1 =
+* Security: password authentication over XML-RPC is now refused for accounts with 2FA enabled. Application passwords and the normal login form are unchanged.
 
 = 0.1.0 =
 * First release: TOTP, email codes and static password as interchangeable methods, backup codes, encrypted secrets, searchable admin screen.

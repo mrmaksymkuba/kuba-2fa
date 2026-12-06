@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 2FA with WP 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/kuba-2fa\n"
-"POT-Creation-Date: 2026-12-06T19:47+0000\n"
+"POT-Creation-Date: 2026-12-06T22:00+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -55,7 +55,7 @@ msgstr ""
 msgid "A 6-digit code sent to this email address. Works everywhere, but depends on email delivery."
 msgstr ""
 
-#: admin/views/dev-page.php:145
+#: admin/views/dev-page.php:143
 msgid "A browser that passed the check is trusted for 90 days by default. Mark and drop that trust from your own flow."
 msgstr ""
 
@@ -67,11 +67,11 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
-#: admin/views/dev-page.php:169
+#: admin/views/dev-page.php:167
 msgid "Actions and filters"
 msgstr ""
 
-#: admin/views/dev-page.php:152
+#: admin/views/dev-page.php:150
 msgid "Add a second factor of your own"
 msgstr ""
 
@@ -83,11 +83,11 @@ msgstr ""
 msgid "Administrators"
 msgstr ""
 
-#: includes/class-auth.php:425
+#: includes/class-auth.php:479
 msgid "After a successful check this browser is trusted for 90 days."
 msgstr ""
 
-#: admin/views/dev-page.php:136
+#: admin/views/dev-page.php:134
 msgid "After your password check, ask for a code with kuba2fa_check_code(). It accepts any enabled method (authenticator app, email code, static password) or a unused backup code, and applies replay protection."
 msgstr ""
 
@@ -111,7 +111,7 @@ msgstr ""
 msgid "Back to Kuba's 2FA"
 msgstr ""
 
-#: includes/class-auth.php:443
+#: includes/class-auth.php:497
 msgid "Back to log in"
 msgstr ""
 
@@ -127,7 +127,7 @@ msgstr ""
 msgid "Card"
 msgstr ""
 
-#: admin/views/dev-page.php:130
+#: admin/views/dev-page.php:128
 msgid "Check a user"
 msgstr ""
 
@@ -139,15 +139,15 @@ msgstr ""
 msgid "Confirm"
 msgstr ""
 
-#: admin/views/dev-page.php:164
+#: admin/views/dev-page.php:162
 msgid "Copied"
 msgstr ""
 
-#: admin/views/dev-page.php:165
+#: admin/views/dev-page.php:163
 msgid "Copy prompt"
 msgstr ""
 
-#: includes/class-auth.php:98
+#: includes/class-auth.php:152
 msgid "Could not start the two-factor check. Please try again."
 msgstr ""
 
@@ -163,7 +163,7 @@ msgstr ""
 msgid "Email code"
 msgstr ""
 
-#: admin/views/dev-page.php:149
+#: admin/views/dev-page.php:147
 msgid "Email codes"
 msgstr ""
 
@@ -171,15 +171,15 @@ msgstr ""
 msgid "Everyone"
 msgstr ""
 
-#: admin/views/dev-page.php:154
+#: admin/views/dev-page.php:152
 msgid "Extend the provider class and register it with the kuba2fa_providers filter. Your method then appears in the profile screen, the admin user screen, the login step and the API."
 msgstr ""
 
-#: includes/class-auth.php:413
+#: includes/class-auth.php:467
 msgid "Finish signing in with one of these:"
 msgstr ""
 
-#: admin/class-admin.php:131 admin/class-admin.php:132 admin/views/dev-page.php:124
+#: admin/class-admin.php:131 admin/class-admin.php:132 admin/views/dev-page.php:122
 msgid "For Developers"
 msgstr ""
 
@@ -187,11 +187,11 @@ msgstr ""
 msgid "Forget this device"
 msgstr ""
 
-#: admin/views/dev-page.php:180
+#: admin/views/dev-page.php:178
 msgid "Functions live in includes/class-api.php and are guarded with function_exists(), so they are safe to call conditionally. Full examples are in README.md."
 msgstr ""
 
-#: admin/views/dev-page.php:134
+#: admin/views/dev-page.php:132
 msgid "Gate your own login form"
 msgstr ""
 
@@ -211,7 +211,7 @@ msgstr ""
 msgid "Kuba's 2FA is free — no pro version, no locked features. If it saved you some time, you can chip in."
 msgstr ""
 
-#: admin/views/dev-page.php:127
+#: admin/views/dev-page.php:125
 msgid "Kuba's 2FA is not a closed box: the second-factor check can be reused by a theme, a membership plugin, a custom login form or an API endpoint. Everything below is part of the plugin's public API and keeps working across updates."
 msgstr ""
 
@@ -263,7 +263,7 @@ msgstr ""
 msgid "Open two-factor settings"
 msgstr ""
 
-#: admin/views/dev-page.php:160
+#: admin/views/dev-page.php:158
 msgid "Paste this into ChatGPT, Claude or any coding assistant, add your task at the end, and it can write an integration without guessing at the API. The prompt already contains the functions, the hooks and the security rules."
 msgstr ""
 
@@ -279,11 +279,11 @@ msgstr ""
 msgid "Pick the coin and network on the Paymento page."
 msgstr ""
 
-#: includes/class-auth.php:207
+#: includes/class-auth.php:261
 msgid "Please wait a minute before asking for another code."
 msgstr ""
 
-#: admin/views/dev-page.php:158
+#: admin/views/dev-page.php:156
 msgid "Prompt for an AI assistant"
 msgstr ""
 
@@ -303,7 +303,7 @@ msgstr ""
 msgid "Role"
 msgstr ""
 
-#: admin/views/dev-page.php:140
+#: admin/views/dev-page.php:138
 msgid "Sanitize the submitted code, verify a nonce on your form, and rate-limit failures — exactly as you would for a password."
 msgstr ""
 
@@ -323,7 +323,7 @@ msgstr ""
 msgid "Search users"
 msgstr ""
 
-#: includes/class-auth.php:447
+#: includes/class-auth.php:501
 msgid "Send a new email code"
 msgstr ""
 
@@ -363,11 +363,11 @@ msgstr ""
 msgid "That code did not match. Check the time on the phone and try again."
 msgstr ""
 
-#: includes/class-auth.php:156
+#: includes/class-auth.php:210
 msgid "That code did not work. Try again."
 msgstr ""
 
-#: includes/class-auth.php:211
+#: includes/class-auth.php:265
 msgid "The email code could not be sent. Use another method."
 msgstr ""
 
@@ -383,8 +383,12 @@ msgstr ""
 msgid "The static password must be at least 8 characters."
 msgstr ""
 
-#: includes/class-auth.php:51
+#: includes/class-auth.php:105
 msgid "The two-factor step expired. Sign in again."
+msgstr ""
+
+#: includes/class-auth.php:88
+msgid "This account uses two-factor authentication. Sign in through the login form, or use an application password."
 msgstr ""
 
 #: admin/views/methods.php:95
@@ -403,11 +407,11 @@ msgstr ""
 msgid "Tick the confirmation box before removing everything."
 msgstr ""
 
-#: includes/class-auth.php:52
+#: includes/class-auth.php:106
 msgid "Too many incorrect codes. Sign in again."
 msgstr ""
 
-#: admin/views/dev-page.php:143
+#: admin/views/dev-page.php:141
 msgid "Trusted devices"
 msgstr ""
 
@@ -423,7 +427,7 @@ msgstr ""
 msgid "Turns 2FA off for this user and deletes backup codes. Use it when a phone is lost."
 msgstr ""
 
-#: admin/views/dev-page.php:131
+#: admin/views/dev-page.php:129
 msgid "Two helpers read the state without touching meta keys directly."
 msgstr ""
 
@@ -431,7 +435,7 @@ msgstr ""
 msgid "Two-factor authentication"
 msgstr ""
 
-#: includes/class-auth.php:409
+#: includes/class-auth.php:463
 msgid "Two-factor verification"
 msgstr ""
 
@@ -463,15 +467,15 @@ msgstr ""
 msgid "Users in this group get a reminder until they set up 2FA. Nobody is locked out for a missing setup — only for a missing code once 2FA is on."
 msgstr ""
 
-#: includes/class-auth.php:429
+#: includes/class-auth.php:483
 msgid "Verification code"
 msgstr ""
 
-#: includes/class-auth.php:438
+#: includes/class-auth.php:492
 msgid "Verify"
 msgstr ""
 
-#: includes/class-auth.php:216
+#: includes/class-auth.php:270
 msgid "We emailed a code to %s."
 msgstr ""
 
@@ -503,11 +507,11 @@ msgstr ""
 msgid "[%s] Your sign-in code"
 msgstr ""
 
-#: includes/class-auth.php:420
+#: includes/class-auth.php:474
 msgid "a backup code"
 msgstr ""
 
-#: admin/views/dev-page.php:171
+#: admin/views/dev-page.php:169
 msgid "after a successful code check."
 msgstr ""
 
@@ -515,11 +519,11 @@ msgstr ""
 msgid "each works once, keep them offline. They are shown only now."
 msgstr ""
 
-#: admin/views/dev-page.php:175
+#: admin/views/dev-page.php:173
 msgid "filter the list of second-factor providers."
 msgstr ""
 
-#: admin/views/dev-page.php:176
+#: admin/views/dev-page.php:174
 msgid "filter the trusted-device window in days."
 msgstr ""
 
@@ -535,15 +539,15 @@ msgstr ""
 msgid "the code we emailed you"
 msgstr ""
 
-#: admin/views/dev-page.php:174
+#: admin/views/dev-page.php:172
 msgid "when a browser is remembered."
 msgstr ""
 
-#: admin/views/dev-page.php:173
+#: admin/views/dev-page.php:171
 msgid "when a method is turned off, or \"all\"."
 msgstr ""
 
-#: admin/views/dev-page.php:172
+#: admin/views/dev-page.php:170
 msgid "when a method is turned on."
 msgstr ""
 

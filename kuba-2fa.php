@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Kuba's 2FA – TOTP, Email OTP, Static OTP
  * Description:       Two-factor authentication for WordPress: authenticator app, email code and static password, with backup codes.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Maksym Kuba
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KUBA2FA_VERSION', '0.1.0' );
+define( 'KUBA2FA_VERSION', '0.1.1' );
 define( 'KUBA2FA_FILE', __FILE__ );
 define( 'KUBA2FA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'KUBA2FA_URL', plugin_dir_url( __FILE__ ) );
