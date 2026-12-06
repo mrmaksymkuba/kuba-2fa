@@ -1,13 +1,29 @@
-# Kuba's 2FA – TOTP, Email OTP, Static OTP
+<h1 align="center">Kuba's 2FA</h1>
 
-> Free two-factor authentication for WordPress: authenticator app, email code or a static password. No external services, no telemetry, no pro tier.
+<p align="center"><em>TOTP · Email OTP · Static OTP</em></p>
 
-[![WordPress](https://img.shields.io/badge/WordPress-6.5%2B-21759b?logo=wordpress&logoColor=white)](https://wordpress.org/)
-[![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4?logo=php&logoColor=white)](https://www.php.net/)
-[![License](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)](LICENSE)
-[![Last commit](https://img.shields.io/github/last-commit/mrmaksymkuba/kuba-2fa)](https://github.com/mrmaksymkuba/kuba-2fa/commits/main)
+<p align="center">
+Free two-factor authentication for WordPress.<br>
+No external services. No telemetry. No pro tier.
+</p>
+
+<p align="center">
+  <a href="https://wordpress.org/"><img alt="WordPress 6.5+" src="https://img.shields.io/badge/WordPress-6.5%2B-21759b?logo=wordpress&logoColor=white"></a>
+  <a href="https://www.php.net/"><img alt="PHP 7.4+" src="https://img.shields.io/badge/PHP-7.4%2B-777bb4?logo=php&logoColor=white"></a>
+  <a href="LICENSE"><img alt="GPL-2.0-or-later" src="https://img.shields.io/badge/license-GPL--2.0--or--later-blue"></a>
+  <a href="https://github.com/mrmaksymkuba/kuba-2fa/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/mrmaksymkuba/kuba-2fa"></a>
+</p>
 
 A second login step that actually fits the site: three interchangeable methods, backup codes, encrypted secrets, and a small public API so a theme or another plugin can reuse the check.
+
+> **Status:** submitted to the WordPress.org plugin directory and awaiting review. The SVN version will appear at `wordpress.org/plugins/kuba-2fa/` once approved.
+
+## Why another 2FA plugin?
+
+- **No upsell machinery.** No pro tier, no "upgrade to unlock", no dashboard ads.
+- **Three methods, not one.** Authenticator app, email code, or a static password — any combination per user.
+- **Nothing leaves the server.** The QR code is drawn locally; there is no QR API, no telemetry, no account.
+- **Readable code.** 30 files, no framework, no build step; the TOTP core passes the RFC 6238 vectors.
 
 ## Features
 
@@ -98,10 +114,6 @@ The admin page **Kuba's 2FA → For Developers** contains copy-ready snippets, a
 - WordPress 6.5+
 - PHP 7.4+
 - No extensions beyond what WordPress already requires (`openssl` for secret encryption; without it the plugin falls back to a weaker storage format)
-
-## Status
-
-Submitted to the WordPress.org plugin directory, awaiting review. The SVN version will be published at `wordpress.org/plugins/kuba-2fa/` once approved.
 
 ## Support
 
