@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 2FA with WP 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/kuba-2fa\n"
-"POT-Creation-Date: 2026-12-06T22:00+0000\n"
+"POT-Creation-Date: 2026-12-06T22:04+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -83,7 +83,7 @@ msgstr ""
 msgid "Administrators"
 msgstr ""
 
-#: includes/class-auth.php:479
+#: includes/class-auth.php:500
 msgid "After a successful check this browser is trusted for 90 days."
 msgstr ""
 
@@ -111,7 +111,7 @@ msgstr ""
 msgid "Back to Kuba's 2FA"
 msgstr ""
 
-#: includes/class-auth.php:497
+#: includes/class-auth.php:518
 msgid "Back to log in"
 msgstr ""
 
@@ -147,7 +147,7 @@ msgstr ""
 msgid "Copy prompt"
 msgstr ""
 
-#: includes/class-auth.php:152
+#: includes/class-auth.php:173
 msgid "Could not start the two-factor check. Please try again."
 msgstr ""
 
@@ -175,7 +175,7 @@ msgstr ""
 msgid "Extend the provider class and register it with the kuba2fa_providers filter. Your method then appears in the profile screen, the admin user screen, the login step and the API."
 msgstr ""
 
-#: includes/class-auth.php:467
+#: includes/class-auth.php:488
 msgid "Finish signing in with one of these:"
 msgstr ""
 
@@ -279,7 +279,7 @@ msgstr ""
 msgid "Pick the coin and network on the Paymento page."
 msgstr ""
 
-#: includes/class-auth.php:261
+#: includes/class-auth.php:282
 msgid "Please wait a minute before asking for another code."
 msgstr ""
 
@@ -323,7 +323,7 @@ msgstr ""
 msgid "Search users"
 msgstr ""
 
-#: includes/class-auth.php:501
+#: includes/class-auth.php:522
 msgid "Send a new email code"
 msgstr ""
 
@@ -363,11 +363,11 @@ msgstr ""
 msgid "That code did not match. Check the time on the phone and try again."
 msgstr ""
 
-#: includes/class-auth.php:210
+#: includes/class-auth.php:231
 msgid "That code did not work. Try again."
 msgstr ""
 
-#: includes/class-auth.php:265
+#: includes/class-auth.php:286
 msgid "The email code could not be sent. Use another method."
 msgstr ""
 
@@ -383,11 +383,11 @@ msgstr ""
 msgid "The static password must be at least 8 characters."
 msgstr ""
 
-#: includes/class-auth.php:105
+#: includes/class-auth.php:126
 msgid "The two-factor step expired. Sign in again."
 msgstr ""
 
-#: includes/class-auth.php:88
+#: includes/class-auth.php:109
 msgid "This account uses two-factor authentication. Sign in through the login form, or use an application password."
 msgstr ""
 
@@ -407,7 +407,7 @@ msgstr ""
 msgid "Tick the confirmation box before removing everything."
 msgstr ""
 
-#: includes/class-auth.php:106
+#: includes/class-auth.php:127
 msgid "Too many incorrect codes. Sign in again."
 msgstr ""
 
@@ -435,7 +435,7 @@ msgstr ""
 msgid "Two-factor authentication"
 msgstr ""
 
-#: includes/class-auth.php:463
+#: includes/class-auth.php:484
 msgid "Two-factor verification"
 msgstr ""
 
@@ -467,15 +467,15 @@ msgstr ""
 msgid "Users in this group get a reminder until they set up 2FA. Nobody is locked out for a missing setup — only for a missing code once 2FA is on."
 msgstr ""
 
-#: includes/class-auth.php:483
+#: includes/class-auth.php:504
 msgid "Verification code"
 msgstr ""
 
-#: includes/class-auth.php:492
+#: includes/class-auth.php:513
 msgid "Verify"
 msgstr ""
 
-#: includes/class-auth.php:270
+#: includes/class-auth.php:291
 msgid "We emailed a code to %s."
 msgstr ""
 
@@ -507,7 +507,7 @@ msgstr ""
 msgid "[%s] Your sign-in code"
 msgstr ""
 
-#: includes/class-auth.php:474
+#: includes/class-auth.php:495
 msgid "a backup code"
 msgstr ""
 

@@ -31,17 +31,36 @@ final class Auth {
 
 	/**
 	 * Set by core when the current request authenticated with an application
-	 * password. Those are machine credentials and must not be blocked.
+	 * password. Those are machine credentials and must not be blocked. We keep
+	 * the user ID, not a bare flag: one request may authenticate more than one
+	 * account (system.multicall), and the exemption must not leak to others.
 	 */
-	private static $app_password_used = false;
+	private static $app_password_user_id = 0;
 
 	public static function hooks(): void {
+		add_filter( 'authenticate', array( self::class, 'reset_app_password_marker' ), 19, 3 );
 		add_filter( 'authenticate', array( self::class, 'intercept' ), 30, 3 );
 		add_filter( 'authenticate', array( self::class, 'block_xmlrpc_auth' ), 31, 3 );
 		add_action( 'application_password_did_authenticate', array( self::class, 'mark_app_password' ), 10, 2 );
 		add_action( 'login_init', array( self::class, 'maybe_render_step' ) );
 		add_action( 'login_enqueue_scripts', array( self::class, 'login_styles' ) );
 		add_filter( 'login_message', array( self::class, 'login_notice' ) );
+	}
+
+	/**
+	 * Runs before core's application-password callback (priority 20) on every
+	 * wp_authenticate() call, so a marker from an earlier call in the same
+	 * request cannot exempt the next one.
+	 *
+	 * @param \WP_User|\WP_Error|null $user       Incoming value.
+	 * @param string                  $username   Submitted login.
+	 * @param string                  $password   Submitted password.
+	 * @return \WP_User|\WP_Error|null
+	 */
+	public static function reset_app_password_marker( $user, $username = '', $password = '' ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
+		self::$app_password_user_id = 0;
+
+		return $user;
 	}
 
 	/**
@@ -52,7 +71,9 @@ final class Auth {
 	 * @param array    $item Application password row.
 	 */
 	public static function mark_app_password( $user, $item ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
-		self::$app_password_used = true;
+		if ( $user instanceof \WP_User ) {
+			self::$app_password_user_id = (int) $user->ID;
+		}
 	}
 
 	/**
@@ -75,7 +96,7 @@ final class Auth {
 			return $user;
 		}
 
-		if ( self::$app_password_used ) {
+		if ( self::$app_password_user_id === (int) $user->ID ) {
 			return $user;
 		}
 

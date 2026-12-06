@@ -77,7 +77,7 @@ Yes. Every string goes through the standard translation functions. The plugin sh
 
 = Does it support XML-RPC and the REST API? =
 
-Application passwords keep working: the REST API and XML-RPC integrations that use them are not affected. Password authentication over XML-RPC is refused for any account with 2FA enabled, because XML-RPC has nowhere to ask for the code. If your site does not need XML-RPC, disable it entirely — it is the widest password surface WordPress has.
+Application passwords keep working: the REST API and XML-RPC integrations that use them are not affected. Password authentication over XML-RPC is refused for any account with 2FA enabled, because XML-RPC has nowhere to ask for the code. Programmatic `wp_signon()` calls made by other plugins are out of scope — they are already inside your trusted code. If your site does not need XML-RPC, disable it entirely — it is the widest password surface WordPress has.
 
 = Is the secret stored in plain text? =
 
