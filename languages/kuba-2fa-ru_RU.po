@@ -1,0 +1,411 @@
+msgid ""
+msgstr "Project-Id-Version: Kuba's 2FA 0.1.0\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/kuba-2fa\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: ru_RU\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\nX-Generator: machine translation (Google), review before shipping\nX-Domain: kuba-2fa\n"
+
+msgid "%d code left."
+msgid_plural "%d codes left."
+msgstr[0] "Остался %d код."
+msgstr[1] "Осталось %d кода."
+msgstr[2] "Осталось %d кодов."
+
+msgid "%d user"
+msgid_plural "%d users"
+msgstr[0] "%d пользователь"
+msgstr[1] "%d пользователя"
+msgstr[2] "%d пользователей"
+
+msgid "2FA"
+msgstr "2FA"
+
+msgid "2FA Settings"
+msgstr "Настройки 2ФА"
+
+msgid "2FA off"
+msgstr "2FA выключена"
+
+msgid "2FA on"
+msgstr "2FA включена"
+
+msgid "2FA — %s"
+msgstr "2FA — %s"
+
+msgid "6-digit code"
+msgstr "6-значный код"
+
+msgid "A 6-digit code from Google Authenticator, Aegis, 1Password, Bitwarden or any TOTP app. Changes every 30 seconds — the strongest option."
+msgstr "Шестизначный код из Google Authenticator, Aegis, 1Password, Bitwarden или любого приложения TOTP. Меняется каждые 30 секунд — самый сильный вариант."
+
+msgid "A 6-digit code sent to this email address. Works everywhere, but depends on email delivery."
+msgstr "На этот адрес электронной почты отправлен 6-значный код. Работает везде, но зависит от доставки электронной почты."
+
+msgid "A browser that passed the check is trusted for 90 days by default. Mark and drop that trust from your own flow."
+msgstr "Браузер, прошедший проверку, по умолчанию считается доверенным в течение 90 дней. Отметьте и выбросьте это доверие из своего собственного потока."
+
+msgid "A second password set once. The weakest option — it can be phished and never expires — but needs no app and no email."
+msgstr "Второй пароль устанавливается один раз. Самый слабый вариант — он может быть атакован фишингом и не имеет срока действия, но не требует ни приложения, ни электронной почты."
+
+msgid "Actions"
+msgstr "Действия"
+
+msgid "Actions and filters"
+msgstr "Действия и фильтры"
+
+msgid "Add a second factor of your own"
+msgstr "Добавьте второй фактор самостоятельно"
+
+msgid "Add the key to an authenticator app, then confirm with a code it shows."
+msgstr "Добавьте ключ в приложение для аутентификации, затем подтвердите его с помощью отображаемого кода."
+
+msgid "Administrators"
+msgstr "Администраторы"
+
+msgid "After a successful check this browser is trusted for 90 days."
+msgstr "После успешной проверки этому браузеру доверяют на 90 дней."
+
+msgid "After your password check, ask for a code with kuba2fa_check_code(). It accepts any enabled method (authenticator app, email code, static password) or a unused backup code, and applies replay protection."
+msgstr "После проверки пароля запросите код с помощью kuba2fa_check_code(). Он принимает любой включенный метод (приложение для аутентификации, код электронной почты, статический пароль) или неиспользуемый резервный код и применяет защиту от повторного воспроизведения."
+
+msgid "All two-factor methods were removed for this user."
+msgstr "Для этого пользователя были удалены все двухфакторные методы."
+
+msgid "All users"
+msgstr "Все пользователи"
+
+msgid "Apple Pay and Google Pay usually work there too."
+msgstr "Apple Pay и Google Pay обычно там тоже работают."
+
+msgid "Authenticator app (TOTP)"
+msgstr "Приложение для аутентификации (TOTP)"
+
+msgid "Back to Kuba's 2FA"
+msgstr "Вернемся к 2FA Кубы"
+
+msgid "Back to log in"
+msgstr "Вернуться, чтобы войти"
+
+msgid "Backup codes"
+msgstr "Резервные коды"
+
+msgid "Cancel setup"
+msgstr "Отменить настройку"
+
+msgid "Card"
+msgstr "Карта"
+
+msgid "Check a user"
+msgstr "Проверить пользователя"
+
+msgid "Codes go to %s."
+msgstr "Коды переходят на %s."
+
+msgid "Confirm"
+msgstr "Подтверждать"
+
+msgid "Copied"
+msgstr "Скопировано"
+
+msgid "Copy prompt"
+msgstr "Копировать приглашение"
+
+msgid "Could not start the two-factor check. Please try again."
+msgstr "Не удалось запустить двухфакторную проверку. Пожалуйста, попробуйте еще раз."
+
+msgid "Crypto"
+msgstr "Крипта"
+
+msgid "Donate"
+msgstr "Пожертвовать"
+
+msgid "Email code"
+msgstr "Код электронной почты"
+
+msgid "Email codes"
+msgstr "Коды электронной почты"
+
+msgid "Everyone"
+msgstr "Каждый"
+
+msgid "Extend the provider class and register it with the kuba2fa_providers filter. Your method then appears in the profile screen, the admin user screen, the login step and the API."
+msgstr "Расширьте класс провайдера и зарегистрируйте его с помощью фильтра kuba2fa_providers. Затем ваш метод появится на экране профиля, на экране пользователя администратора, на этапе входа в систему и в API."
+
+msgid "Finish signing in with one of these:"
+msgstr "Завершите вход с помощью одного из них:"
+
+msgid "For Developers"
+msgstr "Для разработчиков"
+
+msgid "Forget this device"
+msgstr "Забудьте это устройство"
+
+msgid "Functions live in includes/class-api.php and are guarded with function_exists(), so they are safe to call conditionally. Full examples are in README.md."
+msgstr "Функции находятся в includes/class-api.php и защищены функцией function_exists(), поэтому их можно безопасно вызывать при условии. Полные примеры находятся в README.md."
+
+msgid "Gate your own login form"
+msgstr "Создайте собственную форму входа"
+
+msgid "Generate new codes"
+msgstr "Генерировать новые коды"
+
+msgid "Hide for 90 days"
+msgstr "Скрыть на 90 дней"
+
+msgid "Kuba's 2FA"
+msgstr "Kuba's 2FA"
+
+msgid "Kuba's 2FA is free — no pro version, no locked features. If it saved you some time, you can chip in."
+msgstr "Двухфакторная аутентификация Кубы бесплатна — ни профессиональной версии, ни заблокированных функций. Если это сэкономило вам время, вы можете внести свой вклад."
+
+msgid "Kuba's 2FA is not a closed box: the second-factor check can be reused by a theme, a membership plugin, a custom login form or an API endpoint. Everything below is part of the plugin's public API and keeps working across updates."
+msgstr "2FA Kuba — это не закрытый ящик: проверку второго фактора можно повторно использовать темой, плагином членства, пользовательской формой входа или конечной точкой API. Все, что указано ниже, является частью общедоступного API плагина и продолжает работать во всех обновлениях."
+
+msgid "Login, email, name"
+msgstr "Логин, адрес электронной почты, имя"
+
+msgid "Manage"
+msgstr "Управлять"
+
+msgid "Method turned off."
+msgstr "Метод отключен."
+
+msgid "New backup codes generated. The old ones no longer work."
+msgstr "Созданы новые резервные коды. Старые уже не работают."
+
+msgid "No payment links configured yet. Add a Whop and a Paymento link in includes/class-donate.php."
+msgstr "Платежные ссылки пока не настроены. Добавьте ссылку Whop и Paymento в includes/class-donate.php."
+
+msgid "No users found."
+msgstr "Пользователи не найдены."
+
+msgid "Nobody (users opt in themselves)"
+msgstr "Никто (пользователи выбирают сами)"
+
+msgid "Not today"
+msgstr "Не сегодня"
+
+msgid "Off"
+msgstr "Выкл."
+
+msgid "On"
+msgstr "Вкл."
+
+msgid "Open in authenticator app"
+msgstr "Открыть в приложении аутентификации"
+
+msgid "Open two-factor settings"
+msgstr "Открыть двухфакторные настройки"
+
+msgid "Paste this into ChatGPT, Claude or any coding assistant, add your task at the end, and it can write an integration without guessing at the API. The prompt already contains the functions, the hooks and the security rules."
+msgstr "Вставьте это в ChatGPT, Claude или любой помощник по кодированию, добавьте в конце свою задачу, и он сможет написать интеграцию, не разбираясь в API. Приглашение уже содержит функции, хуки и правила безопасности."
+
+msgid "Paymento — crypto checkout"
+msgstr "Paymento — криптовалютная касса"
+
+msgid "Per-user setup lives in <a href=\"%s\">Kuba's 2FA → Users</a>; everyone can also manage their own account in Profile."
+msgstr "Настройка для каждого пользователя находится в <a href=\"%s\">2FA Кубы → Пользователи</a>; каждый также может управлять своей учетной записью в Профиле."
+
+msgid "Pick the coin and network on the Paymento page."
+msgstr "Выберите монету и сеть на странице Paymento."
+
+msgid "Please wait a minute before asking for another code."
+msgstr "Пожалуйста, подождите минуту, прежде чем запрашивать другой код."
+
+msgid "Prompt for an AI assistant"
+msgstr "Запросить AI-помощника"
+
+msgid "QR code with the setup key"
+msgstr "QR-код с ключом настройки"
+
+msgid "Remove everything"
+msgstr "Удалить все"
+
+msgid "Replace password"
+msgstr "Заменить пароль"
+
+msgid "Role"
+msgstr "Роль"
+
+msgid "Sanitize the submitted code, verify a nonce on your form, and rate-limit failures — exactly as you would for a password."
+msgstr "Очистите отправленный код, проверьте одноразовый номер в вашей форме и ошибки ограничения скорости — точно так же, как и в случае с паролем."
+
+msgid "Saved. The method works from the next sign-in."
+msgstr "Сохранено. Метод работает со следующего входа в систему."
+
+msgid "Scan it with the app, or enter the key manually:"
+msgstr "Отсканируйте его с помощью приложения или введите ключ вручную:"
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Search users"
+msgstr "Поиск пользователей"
+
+msgid "Send a new email code"
+msgstr "Отправить новый код электронной почты"
+
+msgid "Set it up on your profile"
+msgstr "Настройте это в своем профиле"
+
+msgid "Set up authenticator app"
+msgstr "Настройте приложение для аутентификации"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Setup cancelled. Nothing was changed."
+msgstr "Настройка отменена. Ничего не изменилось."
+
+msgid "Static password"
+msgstr "Статический пароль"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Support"
+msgstr "Поддерживать"
+
+msgid "Support Kuba's 2FA"
+msgstr "Поддержите 2FA Кубы"
+
+msgid "That code did not match. Check the time on the phone and try again."
+msgstr "Этот код не совпал. Проверьте время на телефоне и повторите попытку."
+
+msgid "That code did not work. Try again."
+msgstr "Этот код не сработал. Попробуйте еще раз."
+
+msgid "The email code could not be sent. Use another method."
+msgstr "Не удалось отправить код электронной почты. Используйте другой метод."
+
+msgid "The plugin is free: no pro version, no locked features. If it saved you some time, you can chip in."
+msgstr "Плагин бесплатный: нет профессиональной версии, нет заблокированных функций. Если это сэкономило вам время, вы можете внести свой вклад."
+
+msgid "The setup key expired. Start again."
+msgstr "Срок действия ключа установки истек. Начни снова."
+
+msgid "The static password must be at least 8 characters."
+msgstr "Статический пароль должен содержать не менее 8 символов."
+
+msgid "The two-factor step expired. Sign in again."
+msgstr "Двухфакторный шаг истек. Войдите снова."
+
+msgid "This browser is trusted: it skips the code for 90 days after a successful check."
+msgstr "Этому браузеру доверяют: он пропускает код в течение 90 дней после успешной проверки."
+
+msgid "This browser will be asked for a code on the next sign-in."
+msgstr "При следующем входе в этот браузер будет запрошен код."
+
+msgid "This user has no valid email address."
+msgstr "У этого пользователя нет действующего адреса электронной почты."
+
+msgid "Tick the confirmation box before removing everything."
+msgstr "Прежде чем удалять все, установите флажок подтверждения."
+
+msgid "Too many incorrect codes. Sign in again."
+msgstr "Слишком много неправильных кодов. Войдите снова."
+
+msgid "Trusted devices"
+msgstr "Доверенные устройства"
+
+msgid "Turn off"
+msgstr "Отключить"
+
+msgid "Turn off 2FA and clear data"
+msgstr "Отключите 2FA и очистите данные"
+
+msgid "Turns 2FA off for this user and deletes backup codes. Use it when a phone is lost."
+msgstr "Отключает 2FA для этого пользователя и удаляет резервные коды. Используйте его, если телефон потерян."
+
+msgid "Two helpers read the state without touching meta keys directly."
+msgstr "Два помощника считывают состояние, не касаясь напрямую мета-ключей."
+
+msgid "Two-factor authentication"
+msgstr "Двухфакторная аутентификация"
+
+msgid "Two-factor verification"
+msgstr "Двухфакторная проверка"
+
+msgid "Unknown action."
+msgstr "Неизвестное действие."
+
+msgid "Use email codes"
+msgstr "Используйте коды электронной почты"
+
+msgid "Use static password"
+msgstr "Использовать статический пароль"
+
+msgid "User"
+msgstr "Пользователь"
+
+msgid "User not found."
+msgstr "Пользователь не найден."
+
+msgid "Users"
+msgstr "Пользователи"
+
+msgid "Users in this group get a reminder until they set up 2FA. Nobody is locked out for a missing setup — only for a missing code once 2FA is on."
+msgstr "Пользователи в этой группе получают напоминание, пока не настроят 2FA. Никто не блокируется из-за отсутствия настройки — только из-за отсутствия кода после включения 2FA."
+
+msgid "Verification code"
+msgstr "Проверочный код"
+
+msgid "Verify"
+msgstr "Проверять"
+
+msgid "We emailed a code to %s."
+msgstr "Мы отправили код на адрес %s."
+
+msgid "Who should enable 2FA"
+msgstr "Кому следует включить 2FA"
+
+msgid "Whop — card checkout"
+msgstr "Whop — оплата картой"
+
+msgid "Yes, remove all methods"
+msgstr "Да, удалить все методы"
+
+msgid "You are not allowed to do that."
+msgstr "Вам не разрешено этого делать."
+
+msgid "Your site recommends two-factor authentication. It takes about a minute to set up."
+msgstr "Ваш сайт рекомендует двухфакторную аутентификацию. Настройка занимает около минуты."
+
+msgid "Your verification code: %1$s\n\nIt expires in %2$d minutes. If you did not try to sign in to %3$s, change your password now."
+msgstr "Ваш код подтверждения: %1$s\n\nСрок действия истекает через %2$d минуты. Если вы не пытались войти в систему %3$s, измените свой пароль сейчас."
+
+msgid "[%s] Your sign-in code"
+msgstr "[%s] Ваш код входа"
+
+msgid "a backup code"
+msgstr "резервный код"
+
+msgid "after a successful code check."
+msgstr "после успешной проверки кода."
+
+msgid "each works once, keep them offline. They are shown only now."
+msgstr "каждый работает один раз, держите их в автономном режиме. Их показывают только сейчас."
+
+msgid "filter the list of second-factor providers."
+msgstr "отфильтровать список поставщиков второго фактора."
+
+msgid "filter the trusted-device window in days."
+msgstr "фильтровать окно доверенных устройств в днях."
+
+msgid "free, no pro tier, no locked features. If it saved you a support ticket, you can chip in."
+msgstr "бесплатно, без уровня Pro и без заблокированных функций. Если это сэкономило вам билет в службу поддержки, вы можете внести свой вклад."
+
+msgid "the code from your authenticator app"
+msgstr "код из вашего приложения для аутентификации"
+
+msgid "the code we emailed you"
+msgstr "код, который мы отправили вам по электронной почте"
+
+msgid "when a browser is remembered."
+msgstr "когда браузер запоминается."
+
+msgid "when a method is turned off, or \"all\"."
+msgstr "когда метод отключен или «все»."
+
+msgid "when a method is turned on."
+msgstr "когда метод включен."
+
+msgid "your static password"
+msgstr "ваш статический пароль"
+

@@ -1,0 +1,36 @@
+/**
+ * Second-step login screen.
+ *
+ * The core login stylesheet has no rules for these blocks, so they need
+ * a little breathing room to match the rest of the form.
+ */
+
+.twofactor-intro {
+	margin-bottom: 8px;
+}
+
+.twofactor-methods {
+	margin: 0 0 16px;
+	padding-left: 20px;
+	font-size: 13px;
+	color: #50575e;
+}
+
+.twofactor-methods li {
+	margin-bottom: 2px;
+	line-height: 1.6;
+}
+
+.twofactor-note {
+	margin: -4px 0 16px;
+	font-size: 13px;
+	color: #646970;
+}
+
+#loginform .twofactor-note + .submit {
+	margin-top: 8px;
+}
+
+#nav .twofactor-resend {
+	margin-left: 6px;
+}

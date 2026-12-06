@@ -1,0 +1,459 @@
+<?php
+/**
+ * Login gate: password first, then a separate verification step.
+ *
+ * The pending login lives in a short-lived transient + HttpOnly cookie.
+ * No secret ever travels in a URL, and the step expires after 5 minutes.
+ *
+ * @package Kuba2FA
+ */
+
+declare( strict_types=1 );
+
+namespace Kuba2FA;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+final class Auth {
+
+	public const COOKIE = 'twofactor_wp_pending';
+
+	/**
+	 * Remembers a browser that already passed the second factor.
+	 */
+	public const TRUST_COOKIE = 'kuba2fa_trusted';
+
+	private const TTL       = 300;
+	private const MAX_TRIES = 5;
+	private const TRUST_DAYS = 90;
+
+	public static function hooks(): void {
+		add_filter( 'authenticate', array( self::class, 'intercept' ), 30, 3 );
+		add_action( 'login_init', array( self::class, 'maybe_render_step' ) );
+		add_action( 'login_enqueue_scripts', array( self::class, 'login_styles' ) );
+		add_filter( 'login_message', array( self::class, 'login_notice' ) );
+	}
+
+	/**
+	 * Explains why the user is back on the password form (expired step,
+	 * too many wrong codes).
+	 */
+	public static function login_notice( string $message ): string {
+		if ( ! isset( $_GET['twofactor'] ) || ! is_string( $_GET['twofactor'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return $message;
+		}
+
+		$flag = sanitize_key( wp_unslash( $_GET['twofactor'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		$notices = array(
+			'expired'  => __( 'The two-factor step expired. Sign in again.', 'kuba-2fa' ),
+			'too_many' => __( 'Too many incorrect codes. Sign in again.', 'kuba-2fa' ),
+		);
+
+		if ( ! isset( $notices[ $flag ] ) ) {
+			return $message;
+		}
+
+		return $message . '<p class="message">' . esc_html( $notices[ $flag ] ) . '</p>';
+	}
+
+	public static function login_styles(): void {
+		if ( ! isset( $_GET['step'] ) || 'verify' !== $_GET['step'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return;
+		}
+
+		wp_enqueue_style(
+			'twofactor-wp-login',
+			KUBA2FA_URL . 'assets/login.css',
+			array(),
+			KUBA2FA_VERSION
+		);
+	}
+
+	/**
+	 * @param \WP_User|\WP_Error|null $user     Result of the password check.
+	 * @param string                  $username Submitted login.
+	 * @param string                  $password Submitted password.
+	 * @return \WP_User|\WP_Error|null
+	 */
+	public static function intercept( $user, $username, $password ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
+		if ( ! $user instanceof \WP_User || ! self::is_login_request() ) {
+			return $user;
+		}
+
+		if ( ! User::is_enabled( (int) $user->ID ) ) {
+			return $user;
+		}
+
+		// This browser already passed the check within the last 90 days.
+		if ( self::is_trusted( $user ) ) {
+			return $user;
+		}
+
+		$token = self::create_pending( $user );
+
+		if ( '' === $token ) {
+			return new \WP_Error( 'twofactor_error', __( 'Could not start the two-factor check. Please try again.', 'kuba-2fa' ) );
+		}
+
+		self::set_cookie( $token );
+		wp_safe_redirect( add_query_arg( 'step', 'verify', wp_login_url() ) );
+		exit;
+	}
+
+	/**
+	 * Renders and processes the code form. Runs at the very start of
+	 * wp-login.php, before any output.
+	 */
+	public static function maybe_render_step(): void {
+		if ( ! isset( $_GET['step'] ) || 'verify' !== $_GET['step'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return;
+		}
+
+		$token   = self::get_cookie_token();
+		$pending = self::get_pending( $token );
+
+		if ( ! is_array( $pending ) ) {
+			self::clear_cookie();
+			wp_safe_redirect( add_query_arg( 'twofactor', 'expired', wp_login_url() ) );
+			exit;
+		}
+
+		$user = get_user_by( 'id', (int) $pending['user_id'] );
+
+		if ( ! $user instanceof \WP_User || ! User::is_enabled( (int) $user->ID ) ) {
+			self::destroy_pending( $token );
+			self::clear_cookie();
+			wp_safe_redirect( add_query_arg( 'twofactor', 'expired', wp_login_url() ) );
+			exit;
+		}
+
+		$email_note = self::maybe_send_email_code( $user );
+
+		$error = '';
+
+		if ( self::is_post() ) {
+			$code = isset( $_POST['twofactor_code'] ) && is_string( $_POST['twofactor_code'] ) // phpcs:ignore WordPress.Security.NonceVerification.Missing -- login step, no form nonce exists.
+				? (string) wp_unslash( $_POST['twofactor_code'] ) // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- codes are compared verbatim.
+				: '';
+
+			if ( self::verify_code( (int) $user->ID, $code ) ) {
+				self::finish( $user, $pending, $token );
+			}
+
+			++$pending['tries'];
+
+			if ( $pending['tries'] >= self::MAX_TRIES ) {
+				self::destroy_pending( $token );
+				self::clear_cookie();
+				wp_safe_redirect( add_query_arg( 'twofactor', 'too_many', wp_login_url() ) );
+				exit;
+			}
+
+			set_transient( self::pending_key( $token ), $pending, self::TTL );
+			$error = __( 'That code did not work. Try again.', 'kuba-2fa' );
+		}
+
+		self::render_page( $user, $error, $email_note );
+	}
+
+	/**
+	 * Any enabled method, then a backup code.
+	 */
+	public static function verify_code( int $user_id, string $code ): bool {
+		$code = trim( $code );
+
+		if ( '' === $code ) {
+			return false;
+		}
+
+		foreach ( Providers::enabled_for( $user_id ) as $provider ) {
+			if ( $provider->accepts( $code ) && $provider->verify( $user_id, $code ) ) {
+				/** Fires after a successful second-factor check. */
+				do_action( 'kuba2fa_verified', $user_id, $provider->slug() );
+
+				return true;
+			}
+		}
+
+		if ( User::consume_backup_code( $user_id, $code ) ) {
+			/** Fires after a successful second-factor check. */
+			do_action( 'kuba2fa_verified', $user_id, 'backup' );
+
+			return true;
+		}
+
+		return false;
+	}
+
+	/**
+	 * Sends a code on entering the step, or a new one on the resend link.
+	 * Returns a human note for the form.
+	 */
+	private static function maybe_send_email_code( \WP_User $user ): string {
+		$provider = Providers::get( 'email' );
+
+		if ( ! $provider instanceof Providers\Provider || ! $provider->is_enabled( (int) $user->ID ) ) {
+			return '';
+		}
+
+		$resend = isset( $_GET['resend'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		$sent = Mailer::send( $user, $resend );
+
+		if ( $resend && ! $sent ) {
+			return __( 'Please wait a minute before asking for another code.', 'kuba-2fa' );
+		}
+
+		if ( ! $sent ) {
+			return __( 'The email code could not be sent. Use another method.', 'kuba-2fa' );
+		}
+
+		return sprintf(
+			/* translators: %s: masked email address. */
+			__( 'We emailed a code to %s.', 'kuba-2fa' ),
+			Mailer::mask_email( (string) $user->user_email )
+		);
+	}
+
+	private static function finish( \WP_User $user, array $pending, string $token ): void {
+		self::destroy_pending( $token );
+		self::clear_cookie();
+
+		wp_set_auth_cookie( (int) $user->ID, ! empty( $pending['remember'] ), is_ssl() );
+
+		/** This action is documented in wp-includes/user.php */
+		do_action( 'wp_login', $user->user_login, $user );
+
+		self::remember_device( $user );
+
+		$redirect = ! empty( $pending['redirect'] ) ? $pending['redirect'] : admin_url();
+
+		wp_safe_redirect( $redirect );
+		exit;
+	}
+
+	private static function create_pending( \WP_User $user ): string {
+		$token = bin2hex( random_bytes( 32 ) );
+
+		$redirect = '';
+
+		if ( isset( $_REQUEST['redirect_to'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$redirect = esc_url_raw( wp_unslash( (string) $_REQUEST['redirect_to'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		}
+
+		$data = array(
+			'user_id'  => (int) $user->ID,
+			'remember' => ! empty( $_POST['rememberme'] ), // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			'redirect' => $redirect,
+			'tries'    => 0,
+		);
+
+		return set_transient( self::pending_key( $token ), $data, self::TTL ) ? $token : '';
+	}
+
+	private static function pending_key( string $token ): string {
+		return 'twofactor_wp_pending_' . hash( 'sha256', $token );
+	}
+
+	/**
+	 * @return array<string, mixed>|false
+	 */
+	private static function get_pending( string $token ) {
+		if ( '' === $token ) {
+			return false;
+		}
+
+		return get_transient( self::pending_key( $token ) );
+	}
+
+	private static function destroy_pending( string $token ): void {
+		if ( '' !== $token ) {
+			delete_transient( self::pending_key( $token ) );
+		}
+	}
+
+	/**
+	 * Only the real login form triggers the second step: XML-RPC, REST and
+	 * WP-CLI authenticate without cookies and would break otherwise.
+	 */
+	private static function is_login_request(): bool {
+		return isset( $GLOBALS['pagenow'] )
+			&& 'wp-login.php' === $GLOBALS['pagenow']
+			&& self::is_post()
+			&& ! defined( 'XMLRPC_REQUEST' )
+			&& ! defined( 'REST_REQUEST' )
+			&& ! defined( 'WP_CLI' );
+	}
+
+	/**
+	 * Kept as one helper so the request method is sanitized in a single place.
+	 */
+	private static function is_post(): bool {
+		return isset( $_SERVER['REQUEST_METHOD'] )
+			&& 'POST' === strtoupper( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) );
+	}
+
+	private static function get_cookie_token(): string {
+		if ( empty( $_COOKIE[ self::COOKIE ] ) || ! is_string( $_COOKIE[ self::COOKIE ] ) ) {
+			return '';
+		}
+
+		$raw   = sanitize_text_field( wp_unslash( $_COOKIE[ self::COOKIE ] ) );
+		$token = (string) preg_replace( '/[^a-f0-9]/', '', $raw );
+
+		return strlen( $token ) >= 32 ? $token : '';
+	}
+
+	/**
+	 * True when this browser holds a valid, unexpired, correctly signed
+	 * trust cookie for the user. The signature includes the password hash,
+	 * so a password change invalidates every trusted device at once.
+	 */
+	public static function is_trusted( \WP_User $user ): bool {
+		$raw = self::get_trust_cookie();
+
+		if ( '' === $raw ) {
+			return false;
+		}
+
+		$parts = explode( '|', $raw );
+
+		if ( 3 !== count( $parts ) ) {
+			return false;
+		}
+
+		list( $user_id, $expires, $mac ) = $parts;
+
+		if ( (int) $user_id !== (int) $user->ID || (int) $expires < time() ) {
+			return false;
+		}
+
+		return hash_equals( self::trust_mac( (int) $user->ID, (int) $expires, (string) $user->user_pass ), $mac );
+	}
+
+	public static function forget_trusted(): void {
+		self::cookie( self::TRUST_COOKIE, '', time() - 3600 );
+	}
+
+	private static function remember_device( \WP_User $user ): void {
+		$days    = max( 1, (int) apply_filters( 'kuba2fa_trust_days', self::TRUST_DAYS ) );
+		$expires = time() + $days * DAY_IN_SECONDS;
+		$value   = $user->ID . '|' . $expires . '|' . self::trust_mac( (int) $user->ID, $expires, (string) $user->user_pass );
+
+		self::cookie( self::TRUST_COOKIE, $value, $expires );
+
+		/** Fires when a browser is remembered for the trust period. */
+		do_action( 'kuba2fa_device_trusted', (int) $user->ID, $expires );
+	}
+
+	/**
+	 * Public wrapper: lets integrations mark the browser after their own check.
+	 */
+	public static function trust_device( \WP_User $user ): void {
+		self::remember_device( $user );
+	}
+
+	private static function trust_mac( int $user_id, int $expires, string $password_hash ): string {
+		return hash_hmac(
+			'sha256',
+			$user_id . '|' . $expires,
+			wp_salt( 'auth' ) . '|kuba2fa-trust|' . $password_hash
+		);
+	}
+
+	private static function get_trust_cookie(): string {
+		if ( empty( $_COOKIE[ self::TRUST_COOKIE ] ) || ! is_string( $_COOKIE[ self::TRUST_COOKIE ] ) ) {
+			return '';
+		}
+
+		return sanitize_text_field( wp_unslash( $_COOKIE[ self::TRUST_COOKIE ] ) );
+	}
+
+	private static function set_cookie( string $token ): void {
+		self::cookie( self::COOKIE, $token, time() + self::TTL );
+	}
+
+	private static function clear_cookie(): void {
+		self::cookie( self::COOKIE, '', time() - 3600 );
+	}
+
+	private static function cookie( string $name, string $value, int $expires ): void {
+		$path = defined( 'COOKIEPATH' ) && COOKIEPATH ? COOKIEPATH : '/';
+
+		if ( PHP_VERSION_ID >= 70300 ) {
+			setcookie(
+				$name,
+				$value,
+				array(
+					'expires'  => $expires,
+					'path'     => $path,
+					'secure'   => is_ssl(),
+					'httponly' => true,
+					'samesite' => 'Lax',
+				)
+			);
+
+			return;
+		}
+
+		setcookie( $name, $value, $expires, $path . '; samesite=Lax', '', is_ssl(), true );
+	}
+
+	private static function render_page( \WP_User $user, string $error = '', string $email_note = '' ): void {
+		$endpoint = add_query_arg( 'step', 'verify', wp_login_url() );
+		$wp_error = '' === $error ? null : new \WP_Error( 'twofactor_failed', $error );
+
+		login_header( __( 'Two-factor verification', 'kuba-2fa' ), '', $wp_error );
+
+		?>
+		<form name="twofactorform" id="loginform" method="post" action="<?php echo esc_url( $endpoint ); ?>">
+			<p class="twofactor-intro"><?php esc_html_e( 'Finish signing in with one of these:', 'kuba-2fa' ); ?></p>
+
+			<?php if ( array() !== Providers::enabled_for( (int) $user->ID ) ) : ?>
+				<ul class="twofactor-methods">
+					<?php foreach ( Providers::enabled_for( (int) $user->ID ) as $provider ) : ?>
+						<li><?php echo esc_html( $provider->hint() ); ?></li>
+					<?php endforeach; ?>
+					<li><?php esc_html_e( 'a backup code', 'kuba-2fa' ); ?></li>
+				</ul>
+			<?php endif; ?>
+
+			<p class="twofactor-note">
+				<?php esc_html_e( 'After a successful check this browser is trusted for 90 days.', 'kuba-2fa' ); ?>
+			</p>
+
+			<p>
+				<label for="twofactor_code"><?php esc_html_e( 'Verification code', 'kuba-2fa' ); ?></label>
+				<input type="text" name="twofactor_code" id="twofactor_code" class="input" value="" size="20" autocomplete="one-time-code" autofocus />
+			</p>
+
+			<?php if ( '' !== $email_note ) : ?>
+				<p class="twofactor-note"><?php echo esc_html( $email_note ); ?></p>
+			<?php endif; ?>
+
+			<p class="submit">
+				<input type="submit" name="wp-submit" id="wp-submit" class="button button-primary button-large" value="<?php esc_attr_e( 'Verify', 'kuba-2fa' ); ?>" />
+			</p>
+		</form>
+
+		<p id="nav">
+			<a href="<?php echo esc_url( wp_login_url() ); ?>"><?php esc_html_e( 'Back to log in', 'kuba-2fa' ); ?></a>
+			<?php if ( '' !== $email_note && false !== strpos( $email_note, '@' ) ) : ?>
+				|
+				<a href="<?php echo esc_url( add_query_arg( array( 'step' => 'verify', 'resend' => '1' ), wp_login_url() ) ); ?>">
+					<?php esc_html_e( 'Send a new email code', 'kuba-2fa' ); ?>
+				</a>
+			<?php endif; ?>
+		</p>
+		<?php
+
+		login_footer();
+
+		// login_footer() does not stop the request: without this exit
+		// wp-login.php renders the regular login form right below our page.
+		exit;
+	}
+}

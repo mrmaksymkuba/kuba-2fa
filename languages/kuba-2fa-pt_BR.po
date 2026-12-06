@@ -1,0 +1,409 @@
+msgid ""
+msgstr "Project-Id-Version: Kuba's 2FA 0.1.0\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/kuba-2fa\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: pt_BR\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Generator: machine translation (Google), review before shipping\nX-Domain: kuba-2fa\n"
+
+msgid "%d code left."
+msgid_plural "%d codes left."
+msgstr[0] "%d código restante."
+msgstr[1] "%d códigos restantes."
+
+msgid "%d user"
+msgid_plural "%d users"
+msgstr[0] "%d usuário"
+msgstr[1] "%d usuários"
+
+msgid "2FA"
+msgstr "2FA"
+
+msgid "2FA Settings"
+msgstr "Configurações 2FA"
+
+msgid "2FA off"
+msgstr "2FA desativado"
+
+msgid "2FA on"
+msgstr "2FA ativado"
+
+msgid "2FA — %s"
+msgstr "2FA — %s"
+
+msgid "6-digit code"
+msgstr "Código de 6 dígitos"
+
+msgid "A 6-digit code from Google Authenticator, Aegis, 1Password, Bitwarden or any TOTP app. Changes every 30 seconds — the strongest option."
+msgstr "Um código de 6 dígitos do Google Authenticator, Aegis, 1Password, Bitwarden ou qualquer aplicativo TOTP. Muda a cada 30 segundos — a opção mais forte."
+
+msgid "A 6-digit code sent to this email address. Works everywhere, but depends on email delivery."
+msgstr "Um código de 6 dígitos enviado para este endereço de e-mail. Funciona em qualquer lugar, mas depende da entrega do email."
+
+msgid "A browser that passed the check is trusted for 90 days by default. Mark and drop that trust from your own flow."
+msgstr "Um navegador que passou na verificação é confiável por 90 dias por padrão. Marque e retire essa confiança do seu próprio fluxo."
+
+msgid "A second password set once. The weakest option — it can be phished and never expires — but needs no app and no email."
+msgstr "Uma segunda senha definida uma vez. A opção mais fraca – pode ser roubada e nunca expira – mas não precisa de aplicativo nem e-mail."
+
+msgid "Actions"
+msgstr "Ações"
+
+msgid "Actions and filters"
+msgstr "Ações e filtros"
+
+msgid "Add a second factor of your own"
+msgstr "Adicione um segundo fator de sua preferência"
+
+msgid "Add the key to an authenticator app, then confirm with a code it shows."
+msgstr "Adicione a chave a um aplicativo autenticador e confirme com um código exibido."
+
+msgid "Administrators"
+msgstr "Administradores"
+
+msgid "After a successful check this browser is trusted for 90 days."
+msgstr "Após uma verificação bem-sucedida, este navegador será confiável por 90 dias."
+
+msgid "After your password check, ask for a code with kuba2fa_check_code(). It accepts any enabled method (authenticator app, email code, static password) or a unused backup code, and applies replay protection."
+msgstr "Após a verificação da senha, peça um código com kuba2fa_check_code(). Ele aceita qualquer método habilitado (aplicativo autenticador, código de e-mail, senha estática) ou um código de backup não utilizado e aplica proteção de reprodução."
+
+msgid "All two-factor methods were removed for this user."
+msgstr "Todos os métodos de dois fatores foram removidos para este usuário."
+
+msgid "All users"
+msgstr "Todos os usuários"
+
+msgid "Apple Pay and Google Pay usually work there too."
+msgstr "Apple Pay e Google Pay também costumam funcionar lá."
+
+msgid "Authenticator app (TOTP)"
+msgstr "Aplicativo autenticador (TOTP)"
+
+msgid "Back to Kuba's 2FA"
+msgstr "De volta ao 2FA de Kuba"
+
+msgid "Back to log in"
+msgstr "Voltar para fazer login"
+
+msgid "Backup codes"
+msgstr "Códigos de backup"
+
+msgid "Cancel setup"
+msgstr "Cancelar configuração"
+
+msgid "Card"
+msgstr "Cartão"
+
+msgid "Check a user"
+msgstr "Verifique um usuário"
+
+msgid "Codes go to %s."
+msgstr "Os códigos vão para %s."
+
+msgid "Confirm"
+msgstr "Confirmar"
+
+msgid "Copied"
+msgstr "Copiado"
+
+msgid "Copy prompt"
+msgstr "Solicitação de cópia"
+
+msgid "Could not start the two-factor check. Please try again."
+msgstr "Não foi possível iniciar a verificação de dois fatores. Por favor, tente novamente."
+
+msgid "Crypto"
+msgstr "Cripto"
+
+msgid "Donate"
+msgstr "Doar"
+
+msgid "Email code"
+msgstr "Código de e-mail"
+
+msgid "Email codes"
+msgstr "Códigos de e-mail"
+
+msgid "Everyone"
+msgstr "Todos"
+
+msgid "Extend the provider class and register it with the kuba2fa_providers filter. Your method then appears in the profile screen, the admin user screen, the login step and the API."
+msgstr "Estenda a classe do provedor e registre-a com o filtro kuba2fa_providers. Seu método aparece na tela de perfil, na tela do usuário administrador, na etapa de login e na API."
+
+msgid "Finish signing in with one of these:"
+msgstr "Termine de fazer login com um destes:"
+
+msgid "For Developers"
+msgstr "Para desenvolvedores"
+
+msgid "Forget this device"
+msgstr "Esqueça este dispositivo"
+
+msgid "Functions live in includes/class-api.php and are guarded with function_exists(), so they are safe to call conditionally. Full examples are in README.md."
+msgstr "As funções residem em includes/class-api.php e são protegidas com function_exists(), portanto, são seguras para serem chamadas condicionalmente. Exemplos completos estão em README.md."
+
+msgid "Gate your own login form"
+msgstr "Crie seu próprio formulário de login"
+
+msgid "Generate new codes"
+msgstr "Gerar novos códigos"
+
+msgid "Hide for 90 days"
+msgstr "Esconda-se por 90 dias"
+
+msgid "Kuba's 2FA"
+msgstr "Kuba's 2FA"
+
+msgid "Kuba's 2FA is free — no pro version, no locked features. If it saved you some time, you can chip in."
+msgstr "O 2FA do Kuba é gratuito – sem versão profissional, sem recursos bloqueados. Se isso economizou algum tempo, você pode contribuir."
+
+msgid "Kuba's 2FA is not a closed box: the second-factor check can be reused by a theme, a membership plugin, a custom login form or an API endpoint. Everything below is part of the plugin's public API and keeps working across updates."
+msgstr "O 2FA do Kuba não é uma caixa fechada: a verificação do segundo fator pode ser reutilizada por um tema, um plugin de associação, um formulário de login personalizado ou um endpoint de API. Tudo abaixo faz parte da API pública do plugin e continua funcionando durante as atualizações."
+
+msgid "Login, email, name"
+msgstr "Login, e-mail, nome"
+
+msgid "Manage"
+msgstr "Gerenciar"
+
+msgid "Method turned off."
+msgstr "Método desativado."
+
+msgid "New backup codes generated. The old ones no longer work."
+msgstr "Novos códigos de backup gerados. Os antigos não funcionam mais."
+
+msgid "No payment links configured yet. Add a Whop and a Paymento link in includes/class-donate.php."
+msgstr "Nenhum link de pagamento configurado ainda. Adicione um link Whop e um Paymento em includes/class-donate.php."
+
+msgid "No users found."
+msgstr "Nenhum usuário encontrado."
+
+msgid "Nobody (users opt in themselves)"
+msgstr "Ninguém (os próprios usuários optam por participar)"
+
+msgid "Not today"
+msgstr "Hoje não"
+
+msgid "Off"
+msgstr "Desativado"
+
+msgid "On"
+msgstr "Ativado"
+
+msgid "Open in authenticator app"
+msgstr "Abrir no aplicativo autenticador"
+
+msgid "Open two-factor settings"
+msgstr "Abra as configurações de dois fatores"
+
+msgid "Paste this into ChatGPT, Claude or any coding assistant, add your task at the end, and it can write an integration without guessing at the API. The prompt already contains the functions, the hooks and the security rules."
+msgstr "Cole isso no ChatGPT, Claude ou qualquer assistente de codificação, adicione sua tarefa no final e ele poderá escrever uma integração sem adivinhar a API. O prompt já contém as funções, os ganchos e as regras de segurança."
+
+msgid "Paymento — crypto checkout"
+msgstr "Paymento – check-out criptográfico"
+
+msgid "Per-user setup lives in <a href=\"%s\">Kuba's 2FA → Users</a>; everyone can also manage their own account in Profile."
+msgstr "A configuração por usuário reside em <a href=\"%s\">Kuba's 2FA → Users</a>; todos também podem gerenciar sua própria conta no Perfil."
+
+msgid "Pick the coin and network on the Paymento page."
+msgstr "Escolha a moeda e a rede na página do Paymento."
+
+msgid "Please wait a minute before asking for another code."
+msgstr "Aguarde um minuto antes de solicitar outro código."
+
+msgid "Prompt for an AI assistant"
+msgstr "Solicitar um assistente de IA"
+
+msgid "QR code with the setup key"
+msgstr "Código QR com a chave de configuração"
+
+msgid "Remove everything"
+msgstr "Remova tudo"
+
+msgid "Replace password"
+msgstr "Substituir senha"
+
+msgid "Role"
+msgstr "Papel"
+
+msgid "Sanitize the submitted code, verify a nonce on your form, and rate-limit failures — exactly as you would for a password."
+msgstr "Limpe o código enviado, verifique um nonce em seu formulário e as falhas de limite de taxa – exatamente como faria com uma senha."
+
+msgid "Saved. The method works from the next sign-in."
+msgstr "Salvo. O método funciona a partir do próximo login."
+
+msgid "Scan it with the app, or enter the key manually:"
+msgstr "Digitalize-o com o aplicativo ou insira a chave manualmente:"
+
+msgid "Search"
+msgstr "Procurar"
+
+msgid "Search users"
+msgstr "Pesquisar usuários"
+
+msgid "Send a new email code"
+msgstr "Envie um novo código de e-mail"
+
+msgid "Set it up on your profile"
+msgstr "Configure-o no seu perfil"
+
+msgid "Set up authenticator app"
+msgstr "Configurar aplicativo autenticador"
+
+msgid "Settings"
+msgstr "Configurações"
+
+msgid "Setup cancelled. Nothing was changed."
+msgstr "Configuração cancelada. Nada foi alterado."
+
+msgid "Static password"
+msgstr "Senha estática"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Support"
+msgstr "Apoiar"
+
+msgid "Support Kuba's 2FA"
+msgstr "Apoie o 2FA de Kuba"
+
+msgid "That code did not match. Check the time on the phone and try again."
+msgstr "Esse código não correspondeu. Verifique a hora no telefone e tente novamente."
+
+msgid "That code did not work. Try again."
+msgstr "Esse código não funcionou. Tente novamente."
+
+msgid "The email code could not be sent. Use another method."
+msgstr "O código de e-mail não pôde ser enviado. Use outro método."
+
+msgid "The plugin is free: no pro version, no locked features. If it saved you some time, you can chip in."
+msgstr "O plugin é gratuito: sem versão profissional, sem recursos bloqueados. Se isso economizou algum tempo, você pode contribuir."
+
+msgid "The setup key expired. Start again."
+msgstr "A chave de configuração expirou. Comece de novo."
+
+msgid "The static password must be at least 8 characters."
+msgstr "A senha estática deve ter pelo menos 8 caracteres."
+
+msgid "The two-factor step expired. Sign in again."
+msgstr "A etapa de dois fatores expirou. Faça login novamente."
+
+msgid "This browser is trusted: it skips the code for 90 days after a successful check."
+msgstr "Este navegador é confiável: ele ignora o código por 90 dias após uma verificação bem-sucedida."
+
+msgid "This browser will be asked for a code on the next sign-in."
+msgstr "Será solicitado um código a este navegador no próximo login."
+
+msgid "This user has no valid email address."
+msgstr "Este usuário não possui um endereço de e-mail válido."
+
+msgid "Tick the confirmation box before removing everything."
+msgstr "Marque a caixa de confirmação antes de remover tudo."
+
+msgid "Too many incorrect codes. Sign in again."
+msgstr "Muitos códigos incorretos. Faça login novamente."
+
+msgid "Trusted devices"
+msgstr "Dispositivos confiáveis"
+
+msgid "Turn off"
+msgstr "Desativar"
+
+msgid "Turn off 2FA and clear data"
+msgstr "Desligue 2FA e limpe os dados"
+
+msgid "Turns 2FA off for this user and deletes backup codes. Use it when a phone is lost."
+msgstr "Desativa o 2FA para este usuário e exclui códigos de backup. Use-o quando um telefone for perdido."
+
+msgid "Two helpers read the state without touching meta keys directly."
+msgstr "Dois ajudantes leem o estado sem tocar diretamente nas meta-chaves."
+
+msgid "Two-factor authentication"
+msgstr "Autenticação de dois fatores"
+
+msgid "Two-factor verification"
+msgstr "Verificação de dois fatores"
+
+msgid "Unknown action."
+msgstr "Ação desconhecida."
+
+msgid "Use email codes"
+msgstr "Use códigos de e-mail"
+
+msgid "Use static password"
+msgstr "Usar senha estática"
+
+msgid "User"
+msgstr "Usuário"
+
+msgid "User not found."
+msgstr "Usuário não encontrado."
+
+msgid "Users"
+msgstr "Usuários"
+
+msgid "Users in this group get a reminder until they set up 2FA. Nobody is locked out for a missing setup — only for a missing code once 2FA is on."
+msgstr "Os usuários deste grupo recebem um lembrete até configurarem o 2FA. Ninguém fica bloqueado por falta de configuração – apenas por falta de código quando o 2FA estiver ativado."
+
+msgid "Verification code"
+msgstr "Código de verificação"
+
+msgid "Verify"
+msgstr "Verificar"
+
+msgid "We emailed a code to %s."
+msgstr "Enviamos um código por e-mail para %s."
+
+msgid "Who should enable 2FA"
+msgstr "Quem deve habilitar 2FA"
+
+msgid "Whop — card checkout"
+msgstr "Whop - check-out com cartão"
+
+msgid "Yes, remove all methods"
+msgstr "Sim, remova todos os métodos"
+
+msgid "You are not allowed to do that."
+msgstr "Você não tem permissão para fazer isso."
+
+msgid "Your site recommends two-factor authentication. It takes about a minute to set up."
+msgstr "Seu site recomenda autenticação de dois fatores. Demora cerca de um minuto para configurar."
+
+msgid "Your verification code: %1$s\n\nIt expires in %2$d minutes. If you did not try to sign in to %3$s, change your password now."
+msgstr "Seu código de verificação: %1$s\n\nExpira em %2$d minutos. Se você não tentou entrar em %3$s, altere sua senha agora."
+
+msgid "[%s] Your sign-in code"
+msgstr "[%s] Seu código de login"
+
+msgid "a backup code"
+msgstr "um código de backup"
+
+msgid "after a successful code check."
+msgstr "após uma verificação de código bem-sucedida."
+
+msgid "each works once, keep them offline. They are shown only now."
+msgstr "cada um funciona uma vez, mantenha-os offline. Eles são mostrados apenas agora."
+
+msgid "filter the list of second-factor providers."
+msgstr "filtrar a lista de provedores de segundo fator."
+
+msgid "filter the trusted-device window in days."
+msgstr "filtre a janela do dispositivo confiável em dias."
+
+msgid "free, no pro tier, no locked features. If it saved you a support ticket, you can chip in."
+msgstr "gratuito, sem nível profissional, sem recursos bloqueados. Se isso salvou um tíquete de suporte, você pode contribuir."
+
+msgid "the code from your authenticator app"
+msgstr "o código do seu aplicativo autenticador"
+
+msgid "the code we emailed you"
+msgstr "o código que lhe enviamos por e-mail"
+
+msgid "when a browser is remembered."
+msgstr "quando um navegador é lembrado."
+
+msgid "when a method is turned off, or \"all\"."
+msgstr "quando um método está desativado ou \"todos\"."
+
+msgid "when a method is turned on."
+msgstr "quando um método está ativado."
+
+msgid "your static password"
+msgstr "sua senha estática"
+

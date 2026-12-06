@@ -1,0 +1,417 @@
+msgid ""
+msgstr "Project-Id-Version: Kuba's 2FA 0.1.0\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/kuba-2fa\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: ar\nPlural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\nX-Generator: machine translation (Google), review before shipping\nX-Domain: kuba-2fa\n"
+
+msgid "%d code left."
+msgid_plural "%d codes left."
+msgstr[0] "لم يتبق أي رمز."
+msgstr[1] "تبقى رمز واحد."
+msgstr[2] "تبقى رمزان."
+msgstr[3] "تبقى %d رموز."
+msgstr[4] "تبقى %d رمزًا."
+msgstr[5] "تبقى %d رمز."
+
+msgid "%d user"
+msgid_plural "%d users"
+msgstr[0] "لا مستخدمين"
+msgstr[1] "مستخدم واحد"
+msgstr[2] "مستخدمان"
+msgstr[3] "%d مستخدمين"
+msgstr[4] "%d مستخدمًا"
+msgstr[5] "%d مستخدم"
+
+msgid "2FA"
+msgstr "2FA"
+
+msgid "2FA Settings"
+msgstr "إعدادات 2FA"
+
+msgid "2FA off"
+msgstr "2FA معطلة"
+
+msgid "2FA on"
+msgstr "2FA على"
+
+msgid "2FA — %s"
+msgstr "2FA — %s"
+
+msgid "6-digit code"
+msgstr "رمز مكون من 6 أرقام"
+
+msgid "A 6-digit code from Google Authenticator, Aegis, 1Password, Bitwarden or any TOTP app. Changes every 30 seconds — the strongest option."
+msgstr "رمز مكون من 6 أرقام من Google Authenticator أو Aegis أو 1Password أو Bitwarden أو أي تطبيق TOTP. يتغير كل 30 ثانية – الخيار الأقوى."
+
+msgid "A 6-digit code sent to this email address. Works everywhere, but depends on email delivery."
+msgstr "تم إرسال رمز مكون من 6 أرقام إلى عنوان البريد الإلكتروني هذا. يعمل في كل مكان، ولكنه يعتمد على التسليم عبر البريد الإلكتروني."
+
+msgid "A browser that passed the check is trusted for 90 days by default. Mark and drop that trust from your own flow."
+msgstr "يتم الوثوق بالمتصفح الذي اجتاز عملية الفحص لمدة 90 يومًا بشكل افتراضي. قم بتمييز هذه الثقة وإسقاطها من التدفق الخاص بك."
+
+msgid "A second password set once. The weakest option — it can be phished and never expires — but needs no app and no email."
+msgstr "كلمة المرور الثانية التي تم تعيينها مرة واحدة. الخيار الأضعف - يمكن تصيده ولا تنتهي صلاحيته أبدًا - ولكنه لا يحتاج إلى تطبيق ولا بريد إلكتروني."
+
+msgid "Actions"
+msgstr "الإجراءات"
+
+msgid "Actions and filters"
+msgstr "الإجراءات والمرشحات"
+
+msgid "Add a second factor of your own"
+msgstr "أضف عاملاً ثانيًا خاصًا بك"
+
+msgid "Add the key to an authenticator app, then confirm with a code it shows."
+msgstr "قم بإضافة المفتاح إلى تطبيق المصادقة، ثم قم بالتأكيد باستخدام الرمز الذي يظهر."
+
+msgid "Administrators"
+msgstr "المسؤولين"
+
+msgid "After a successful check this browser is trusted for 90 days."
+msgstr "بعد إجراء فحص ناجح، يصبح هذا المتصفح موثوقًا به لمدة 90 يومًا."
+
+msgid "After your password check, ask for a code with kuba2fa_check_code(). It accepts any enabled method (authenticator app, email code, static password) or a unused backup code, and applies replay protection."
+msgstr "بعد التحقق من كلمة المرور الخاصة بك، اطلب الرمز باستخدام kuba2fa_check_code(). فهو يقبل أي طريقة ممكّنة (تطبيق المصادقة، أو رمز البريد الإلكتروني، أو كلمة المرور الثابتة) أو رمز احتياطي غير مستخدم، ويطبق حماية إعادة التشغيل."
+
+msgid "All two-factor methods were removed for this user."
+msgstr "تمت إزالة كافة الأساليب الثنائية لهذا المستخدم."
+
+msgid "All users"
+msgstr "كافة المستخدمين"
+
+msgid "Apple Pay and Google Pay usually work there too."
+msgstr "عادةً ما يعمل Apple Pay وGoogle Pay هناك أيضًا."
+
+msgid "Authenticator app (TOTP)"
+msgstr "تطبيق المصادقة (TOTP)"
+
+msgid "Back to Kuba's 2FA"
+msgstr "العودة إلى 2FA لكوبا"
+
+msgid "Back to log in"
+msgstr "العودة لتسجيل الدخول"
+
+msgid "Backup codes"
+msgstr "رموز النسخ الاحتياطي"
+
+msgid "Cancel setup"
+msgstr "إلغاء الإعداد"
+
+msgid "Card"
+msgstr "بطاقة"
+
+msgid "Check a user"
+msgstr "تحقق من المستخدم"
+
+msgid "Codes go to %s."
+msgstr "الرموز تذهب إلى %s."
+
+msgid "Confirm"
+msgstr "يتأكد"
+
+msgid "Copied"
+msgstr "منقول"
+
+msgid "Copy prompt"
+msgstr "نسخ المطالبة"
+
+msgid "Could not start the two-factor check. Please try again."
+msgstr "تعذر بدء التحقق الثنائي. يرجى المحاولة مرة أخرى."
+
+msgid "Crypto"
+msgstr "عملات رقمية"
+
+msgid "Donate"
+msgstr "يتبرع"
+
+msgid "Email code"
+msgstr "رمز البريد الإلكتروني"
+
+msgid "Email codes"
+msgstr "رموز البريد الإلكتروني"
+
+msgid "Everyone"
+msgstr "الجميع"
+
+msgid "Extend the provider class and register it with the kuba2fa_providers filter. Your method then appears in the profile screen, the admin user screen, the login step and the API."
+msgstr "قم بتوسيع فئة الموفر وتسجيله باستخدام مرشح kuba2fa_providers. تظهر طريقتك بعد ذلك في شاشة الملف الشخصي، وشاشة المستخدم الإداري، وخطوة تسجيل الدخول، وواجهة برمجة التطبيقات."
+
+msgid "Finish signing in with one of these:"
+msgstr "قم بإنهاء تسجيل الدخول باستخدام واحد مما يلي:"
+
+msgid "For Developers"
+msgstr "للمطورين"
+
+msgid "Forget this device"
+msgstr "ننسى هذا الجهاز"
+
+msgid "Functions live in includes/class-api.php and are guarded with function_exists(), so they are safe to call conditionally. Full examples are in README.md."
+msgstr "توجد الوظائف في includes/class-api.php ويتم حمايتها باستخدام function_exists()، لذا فهي آمنة للاتصال المشروط. الأمثلة الكاملة موجودة في README.md."
+
+msgid "Gate your own login form"
+msgstr "بوابة نموذج تسجيل الدخول الخاص بك"
+
+msgid "Generate new codes"
+msgstr "توليد رموز جديدة"
+
+msgid "Hide for 90 days"
+msgstr "إخفاء لمدة 90 يوما"
+
+msgid "Kuba's 2FA"
+msgstr "Kuba's 2FA"
+
+msgid "Kuba's 2FA is free — no pro version, no locked features. If it saved you some time, you can chip in."
+msgstr "المصادقة الثنائية في Kuba مجانية — لا يوجد إصدار احترافي، ولا توجد ميزات مقفلة. إذا وفر عليك بعض الوقت، يمكنك المساهمة."
+
+msgid "Kuba's 2FA is not a closed box: the second-factor check can be reused by a theme, a membership plugin, a custom login form or an API endpoint. Everything below is part of the plugin's public API and keeps working across updates."
+msgstr "المصادقة الثنائية في Kuba ليست مربعًا مغلقًا: يمكن إعادة استخدام فحص العامل الثاني بواسطة قالب أو مكون إضافي للعضوية أو نموذج تسجيل دخول مخصص أو نقطة نهاية واجهة برمجة التطبيقات. يعد كل شيء أدناه جزءًا من واجهة برمجة التطبيقات العامة للمكون الإضافي ويستمر في العمل عبر التحديثات."
+
+msgid "Login, email, name"
+msgstr "تسجيل الدخول، البريد الإلكتروني، الاسم"
+
+msgid "Manage"
+msgstr "يدير"
+
+msgid "Method turned off."
+msgstr "تم إيقاف الطريقة."
+
+msgid "New backup codes generated. The old ones no longer work."
+msgstr "تم إنشاء رموز احتياطية جديدة. القديمة لم تعد تعمل."
+
+msgid "No payment links configured yet. Add a Whop and a Paymento link in includes/class-donate.php."
+msgstr "لم يتم تكوين روابط الدفع حتى الآن. أضف رابط Whop وPayto في includes/class-donate.php."
+
+msgid "No users found."
+msgstr "لم يتم العثور على مستخدمين."
+
+msgid "Nobody (users opt in themselves)"
+msgstr "لا أحد (المستخدمون يختارون أنفسهم)"
+
+msgid "Not today"
+msgstr "ليس اليوم"
+
+msgid "Off"
+msgstr "معطّل"
+
+msgid "On"
+msgstr "مفعّل"
+
+msgid "Open in authenticator app"
+msgstr "افتح في تطبيق المصادقة"
+
+msgid "Open two-factor settings"
+msgstr "افتح الإعدادات الثنائية"
+
+msgid "Paste this into ChatGPT, Claude or any coding assistant, add your task at the end, and it can write an integration without guessing at the API. The prompt already contains the functions, the hooks and the security rules."
+msgstr "الصق هذا في ChatGPT أو Claude أو أي مساعد برمجة، وأضف مهمتك في النهاية، ويمكنها كتابة التكامل دون التخمين في واجهة برمجة التطبيقات (API). يحتوي الموجه بالفعل على الوظائف والخطافات وقواعد الأمان."
+
+msgid "Paymento — crypto checkout"
+msgstr "Paymento - الخروج من التشفير"
+
+msgid "Per-user setup lives in <a href=\"%s\">Kuba's 2FA → Users</a>; everyone can also manage their own account in Profile."
+msgstr "يوجد الإعداد لكل مستخدم في <a href=\"%s\">Kuba's 2FA → Users</a>؛ يمكن للجميع أيضًا إدارة حساباتهم الخاصة في الملف الشخصي."
+
+msgid "Pick the coin and network on the Paymento page."
+msgstr "اختر العملة والشبكة في صفحة Paymento."
+
+msgid "Please wait a minute before asking for another code."
+msgstr "يرجى الانتظار لمدة دقيقة قبل أن تطلب رمزًا آخر."
+
+msgid "Prompt for an AI assistant"
+msgstr "موجه لمساعد منظمة العفو الدولية"
+
+msgid "QR code with the setup key"
+msgstr "رمز الاستجابة السريعة مع مفتاح الإعداد"
+
+msgid "Remove everything"
+msgstr "إزالة كل شيء"
+
+msgid "Replace password"
+msgstr "استبدال كلمة المرور"
+
+msgid "Role"
+msgstr "دور"
+
+msgid "Sanitize the submitted code, verify a nonce on your form, and rate-limit failures — exactly as you would for a password."
+msgstr "قم بتطهير الكود المُرسل، وتحقق من عدم وجود رقم في النموذج الخاص بك، وحالات فشل الحد الأقصى للمعدل - تمامًا كما تفعل مع كلمة المرور."
+
+msgid "Saved. The method works from the next sign-in."
+msgstr "أنقذ. تعمل الطريقة من تسجيل الدخول التالي."
+
+msgid "Scan it with the app, or enter the key manually:"
+msgstr "امسحه ضوئيًا باستخدام التطبيق، أو أدخل المفتاح يدويًا:"
+
+msgid "Search"
+msgstr "يبحث"
+
+msgid "Search users"
+msgstr "بحث المستخدمين"
+
+msgid "Send a new email code"
+msgstr "إرسال رمز البريد الإلكتروني الجديد"
+
+msgid "Set it up on your profile"
+msgstr "قم بإعداده في ملفك الشخصي"
+
+msgid "Set up authenticator app"
+msgstr "قم بإعداد تطبيق المصادقة"
+
+msgid "Settings"
+msgstr "إعدادات"
+
+msgid "Setup cancelled. Nothing was changed."
+msgstr "تم إلغاء الإعداد. لم يتغير شيء."
+
+msgid "Static password"
+msgstr "كلمة مرور ثابتة"
+
+msgid "Status"
+msgstr "حالة"
+
+msgid "Support"
+msgstr "يدعم"
+
+msgid "Support Kuba's 2FA"
+msgstr "دعم 2FA لكوبا"
+
+msgid "That code did not match. Check the time on the phone and try again."
+msgstr "هذا الرمز غير متطابق. تحقق من الوقت على الهاتف وحاول مرة أخرى."
+
+msgid "That code did not work. Try again."
+msgstr "هذا الرمز لم يعمل. حاول ثانية."
+
+msgid "The email code could not be sent. Use another method."
+msgstr "لا يمكن إرسال رمز البريد الإلكتروني. استخدم طريقة أخرى."
+
+msgid "The plugin is free: no pro version, no locked features. If it saved you some time, you can chip in."
+msgstr "البرنامج المساعد مجاني: لا يوجد إصدار احترافي، ولا توجد ميزات مقفلة. إذا وفر عليك بعض الوقت، يمكنك المساهمة."
+
+msgid "The setup key expired. Start again."
+msgstr "انتهت صلاحية مفتاح الإعداد. ابدأ مرة أخرى."
+
+msgid "The static password must be at least 8 characters."
+msgstr "يجب أن تتكون كلمة المرور الثابتة من 8 أحرف على الأقل."
+
+msgid "The two-factor step expired. Sign in again."
+msgstr "انتهت صلاحية الخطوة ذات العاملين. قم بتسجيل الدخول مرة أخرى."
+
+msgid "This browser is trusted: it skips the code for 90 days after a successful check."
+msgstr "هذا المتصفح موثوق به: فهو يتخطى الكود لمدة 90 يومًا بعد إجراء فحص ناجح."
+
+msgid "This browser will be asked for a code on the next sign-in."
+msgstr "سيُطلب من هذا المتصفح إدخال رمز عند تسجيل الدخول التالي."
+
+msgid "This user has no valid email address."
+msgstr "هذا المستخدم ليس لديه عنوان بريد إلكتروني صالح."
+
+msgid "Tick the confirmation box before removing everything."
+msgstr "ضع علامة في مربع التأكيد قبل إزالة كل شيء."
+
+msgid "Too many incorrect codes. Sign in again."
+msgstr "عدد كبير جدًا من الرموز غير الصحيحة. قم بتسجيل الدخول مرة أخرى."
+
+msgid "Trusted devices"
+msgstr "أجهزة موثوقة"
+
+msgid "Turn off"
+msgstr "إيقاف"
+
+msgid "Turn off 2FA and clear data"
+msgstr "قم بإيقاف تشغيل المصادقة الثنائية (2FA) ومسح البيانات"
+
+msgid "Turns 2FA off for this user and deletes backup codes. Use it when a phone is lost."
+msgstr "يقوم بإيقاف تشغيل المصادقة الثنائية لهذا المستخدم وحذف الرموز الاحتياطية. استخدامه عند فقدان الهاتف."
+
+msgid "Two helpers read the state without touching meta keys directly."
+msgstr "يقوم اثنان من المساعدين بقراءة الحالة دون لمس مفاتيح التعريف مباشرة."
+
+msgid "Two-factor authentication"
+msgstr "المصادقة الثنائية"
+
+msgid "Two-factor verification"
+msgstr "التحقق الثنائي"
+
+msgid "Unknown action."
+msgstr "عمل غير معروف."
+
+msgid "Use email codes"
+msgstr "استخدم رموز البريد الإلكتروني"
+
+msgid "Use static password"
+msgstr "استخدم كلمة مرور ثابتة"
+
+msgid "User"
+msgstr "مستخدم"
+
+msgid "User not found."
+msgstr "لم يتم العثور على المستخدم."
+
+msgid "Users"
+msgstr "المستخدمين"
+
+msgid "Users in this group get a reminder until they set up 2FA. Nobody is locked out for a missing setup — only for a missing code once 2FA is on."
+msgstr "يحصل المستخدمون في هذه المجموعة على تذكير حتى يقوموا بإعداد المصادقة الثنائية. لا يتم حظر أي شخص بسبب الإعداد المفقود - فقط بسبب الرمز المفقود بمجرد تشغيل المصادقة الثنائية."
+
+msgid "Verification code"
+msgstr "رمز التحقق"
+
+msgid "Verify"
+msgstr "يؤكد"
+
+msgid "We emailed a code to %s."
+msgstr "أرسلنا الرمز عبر البريد الإلكتروني إلى %s."
+
+msgid "Who should enable 2FA"
+msgstr "من يجب عليه تمكين المصادقة الثنائية (2FA)."
+
+msgid "Whop — card checkout"
+msgstr "Whop - الخروج من البطاقة"
+
+msgid "Yes, remove all methods"
+msgstr "نعم، قم بإزالة كافة الأساليب"
+
+msgid "You are not allowed to do that."
+msgstr "لا يسمح لك أن تفعل ذلك."
+
+msgid "Your site recommends two-factor authentication. It takes about a minute to set up."
+msgstr "يوصي موقعك بالمصادقة الثنائية. يستغرق الإعداد حوالي دقيقة."
+
+msgid "Your verification code: %1$s\n\nIt expires in %2$d minutes. If you did not try to sign in to %3$s, change your password now."
+msgstr "رمز التحقق الخاص بك: %1$s\n\nتنتهي صلاحيته خلال %2$d دقيقة. إذا لم تحاول تسجيل الدخول إلى %3$s، قم بتغيير كلمة المرور الخاصة بك الآن."
+
+msgid "[%s] Your sign-in code"
+msgstr "[%s] رمز تسجيل الدخول الخاص بك"
+
+msgid "a backup code"
+msgstr "رمز احتياطي"
+
+msgid "after a successful code check."
+msgstr "بعد التحقق من الكود بنجاح."
+
+msgid "each works once, keep them offline. They are shown only now."
+msgstr "كل يعمل مرة واحدة، يبقيهم دون اتصال. يتم عرضها الآن فقط."
+
+msgid "filter the list of second-factor providers."
+msgstr "تصفية قائمة موفري العامل الثاني."
+
+msgid "filter the trusted-device window in days."
+msgstr "تصفية نافذة الجهاز الموثوق به خلال أيام."
+
+msgid "free, no pro tier, no locked features. If it saved you a support ticket, you can chip in."
+msgstr "مجاني، بدون طبقة احترافية، بدون ميزات مقفلة. إذا حفظت لك تذكرة دعم، فيمكنك المشاركة."
+
+msgid "the code from your authenticator app"
+msgstr "الرمز من تطبيق المصادقة الخاص بك"
+
+msgid "the code we emailed you"
+msgstr "الرمز الذي أرسلناه إليك عبر البريد الإلكتروني"
+
+msgid "when a browser is remembered."
+msgstr "عندما يتم تذكر المتصفح."
+
+msgid "when a method is turned off, or \"all\"."
+msgstr "عند إيقاف تشغيل إحدى الطرق، أو \"الكل\"."
+
+msgid "when a method is turned on."
+msgstr "عند تشغيل الطريقة."
+
+msgid "your static password"
+msgstr "كلمة المرور الثابتة الخاصة بك"
+

@@ -1,0 +1,545 @@
+msgid ""
+msgstr "Project-Id-Version: Kuba's 2FA 0.1.0\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/kuba-2fa\nPO-Revision-Date: 2026-12-06 19:47+0000\nLast-Translator: \nLanguage-Team: Ukrainian\nLanguage: uk\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\nX-Generator: build-uk-map.php\nX-Domain: kuba-2fa\n"
+
+#: admin/views/methods.php:198
+msgid "%d code left."
+msgid_plural "%d codes left."
+msgstr[0] "Залишився %d код."
+msgstr[1] "Залишилося %d коди."
+msgstr[2] "Залишилося %d кодів."
+
+#: admin/views/users-list.php:47
+msgid "%d user"
+msgid_plural "%d users"
+msgstr[0] "%d користувач"
+msgstr[1] "%d користувачі"
+msgstr[2] "%d користувачів"
+
+#: admin/views/users-list.php:58
+msgid "2FA"
+msgstr "2FA"
+
+#: admin/class-admin.php:71
+msgid "2FA Settings"
+msgstr "Налаштування 2FA"
+
+#: admin/views/user-detail.php:51
+msgid "2FA off"
+msgstr "2FA вимкнено"
+
+#: admin/views/user-detail.php:50
+msgid "2FA on"
+msgstr "2FA увімкнено"
+
+#: admin/views/user-detail.php:27
+msgid "2FA — %s"
+msgstr "2FA — %s"
+
+#: admin/views/methods.php:139 admin/views/methods.php:140
+msgid "6-digit code"
+msgstr "6-значний код"
+
+#: admin/views/methods.php:26
+msgid "A 6-digit code from Google Authenticator, Aegis, 1Password, Bitwarden or any TOTP app. Changes every 30 seconds — the strongest option."
+msgstr "6-значний код із Google Authenticator, Aegis, 1Password, Bitwarden або будь-якого TOTP-застосунку. Змінюється кожні 30 секунд — найнадійніший варіант."
+
+#: admin/views/methods.php:27
+msgid "A 6-digit code sent to this email address. Works everywhere, but depends on email delivery."
+msgstr "6-значний код на цю адресу електронної пошти. Працює всюди, але залежить від доставки листів."
+
+#: admin/views/dev-page.php:145
+msgid "A browser that passed the check is trusted for 90 days by default. Mark and drop that trust from your own flow."
+msgstr "Браузер, що пройшов перевірку, за замовчуванням вважається довіреним 90 днів. Позначайте й знімайте цю довіру у своєму флоу."
+
+#: admin/views/methods.php:28
+msgid "A second password set once. The weakest option — it can be phished and never expires — but needs no app and no email."
+msgstr "Другий пароль, який задається один раз. Найслабший варіант — його можна виманити фішингом, і він не змінюється — але не потрібні ні застосунок, ні пошта."
+
+#: admin/views/users-list.php:60
+msgid "Actions"
+msgstr "Дії"
+
+#: admin/views/dev-page.php:169
+msgid "Actions and filters"
+msgstr "Дії та фільтри"
+
+#: admin/views/dev-page.php:152
+msgid "Add a second factor of your own"
+msgstr "Додати власний другий фактор"
+
+#: admin/views/methods.php:36
+msgid "Add the key to an authenticator app, then confirm with a code it shows."
+msgstr "Додайте ключ у застосунок-аутентифікатор, потім підтвердьте кодом, який він покаже."
+
+#: admin/class-admin.php:203
+msgid "Administrators"
+msgstr "Адміністратори"
+
+#: includes/class-auth.php:425
+msgid "After a successful check this browser is trusted for 90 days."
+msgstr "Після успішної перевірки цей браузер вважається довіреним 90 днів."
+
+#: admin/views/dev-page.php:136
+msgid "After your password check, ask for a code with kuba2fa_check_code(). It accepts any enabled method (authenticator app, email code, static password) or a unused backup code, and applies replay protection."
+msgstr "Після перевірки пароля запитайте код через kuba2fa_check_code(). Він приймає будь-який увімкнений метод (аутентифікатор, код на email, статичний пароль) або невикористаний резервний код і застосовує захист від повторного використання."
+
+#: admin/views/methods.php:34
+msgid "All two-factor methods were removed for this user."
+msgstr "Усі методи двофакторної автентифікації для цього користувача видалено."
+
+#: admin/views/user-detail.php:33
+msgid "All users"
+msgstr "Усі користувачі"
+
+#: includes/class-donate.php:33
+msgid "Apple Pay and Google Pay usually work there too."
+msgstr "Apple Pay і Google Pay там зазвичай теж працюють."
+
+#: providers/class-totp-provider.php:26
+msgid "Authenticator app (TOTP)"
+msgstr "Застосунок-аутентифікатор (TOTP)"
+
+#: admin/views/donate-page.php:44
+msgid "Back to Kuba's 2FA"
+msgstr "Назад до Kuba's 2FA"
+
+#: includes/class-auth.php:443
+msgid "Back to log in"
+msgstr "Повернутися до входу"
+
+#: admin/views/methods.php:84 admin/views/methods.php:193 admin/views/users-list.php:59
+msgid "Backup codes"
+msgstr "Резервні коди"
+
+#: admin/views/methods.php:145
+msgid "Cancel setup"
+msgstr "Скасувати налаштування"
+
+#: admin/views/donate-page.php:17
+msgid "Card"
+msgstr "Картка"
+
+#: admin/views/dev-page.php:130
+msgid "Check a user"
+msgstr "Перевірити користувача"
+
+#: admin/views/methods.php:160
+msgid "Codes go to %s."
+msgstr "Коди надходять на %s."
+
+#: admin/views/methods.php:141
+msgid "Confirm"
+msgstr "Підтвердити"
+
+#: admin/views/dev-page.php:164
+msgid "Copied"
+msgstr "Скопійовано"
+
+#: admin/views/dev-page.php:165
+msgid "Copy prompt"
+msgstr "Скопіювати промпт"
+
+#: includes/class-auth.php:98
+msgid "Could not start the two-factor check. Please try again."
+msgstr "Не вдалося розпочати перевірку другого фактора. Спробуйте ще раз."
+
+#: admin/views/donate-page.php:18
+msgid "Crypto"
+msgstr "Криптовалюта"
+
+#: admin/class-admin.php:293 admin/views/donate-bar.php:17
+msgid "Donate"
+msgstr "Підтримати"
+
+#: providers/class-email-provider.php:26
+msgid "Email code"
+msgstr "Код на email"
+
+#: admin/views/dev-page.php:149
+msgid "Email codes"
+msgstr "Коди на email"
+
+#: admin/class-admin.php:204
+msgid "Everyone"
+msgstr "Усі"
+
+#: admin/views/dev-page.php:154
+msgid "Extend the provider class and register it with the kuba2fa_providers filter. Your method then appears in the profile screen, the admin user screen, the login step and the API."
+msgstr "Успадкуйте клас провайдера і зареєструйте його фільтром kuba2fa_providers. Ваш метод з'явиться в профілі, на екрані користувача в адмінці, на кроці входу та в API."
+
+#: includes/class-auth.php:413
+msgid "Finish signing in with one of these:"
+msgstr "Завершіть вхід одним із цих способів:"
+
+#: admin/class-admin.php:131 admin/class-admin.php:132 admin/views/dev-page.php:124
+msgid "For Developers"
+msgstr "Для розробників"
+
+#: admin/views/methods.php:97
+msgid "Forget this device"
+msgstr "Забути цей пристрій"
+
+#: admin/views/dev-page.php:180
+msgid "Functions live in includes/class-api.php and are guarded with function_exists(), so they are safe to call conditionally. Full examples are in README.md."
+msgstr "Функції лежать у includes/class-api.php і захищені function_exists(), тож їх безпечно викликати умовно. Повні приклади — у README.md."
+
+#: admin/views/dev-page.php:134
+msgid "Gate your own login form"
+msgstr "Захистити власну форму входу"
+
+#: admin/views/methods.php:204
+msgid "Generate new codes"
+msgstr "Згенерувати нові коди"
+
+#: admin/views/donate-bar.php:22 admin/views/donate-bar.php:24
+msgid "Hide for 90 days"
+msgstr "Сховати на 90 днів"
+
+#: admin/class-admin.php:93 admin/class-admin.php:94 admin/class-admin.php:291
+msgid "Kuba's 2FA"
+msgstr "Kuba's 2FA"
+
+#: admin/views/donate-bar.php:14
+msgid "Kuba's 2FA is free — no pro version, no locked features. If it saved you some time, you can chip in."
+msgstr "Kuba's 2FA безкоштовний — без pro-версії та закритих функцій. Якщо він зекономив вам час, можете віддячити."
+
+#: admin/views/dev-page.php:127
+msgid "Kuba's 2FA is not a closed box: the second-factor check can be reused by a theme, a membership plugin, a custom login form or an API endpoint. Everything below is part of the plugin's public API and keeps working across updates."
+msgstr "Kuba's 2FA — не чорна скринька: перевірку другого фактора можна використати в темі, плагіні членства, власній формі входу чи API-ендпоінті. Усе нижче — публічний API плагіна, він працює між оновленнями."
+
+#: admin/views/users-list.php:38
+msgid "Login, email, name"
+msgstr "Логін, email, імʼя"
+
+#: admin/class-profile.php:53 admin/views/users-list.php:98
+msgid "Manage"
+msgstr "Керувати"
+
+#: admin/views/methods.php:33
+msgid "Method turned off."
+msgstr "Метод вимкнено."
+
+#: admin/views/methods.php:35
+msgid "New backup codes generated. The old ones no longer work."
+msgstr "Створено нові резервні коди. Старі більше не працюють."
+
+#: admin/views/donate-page.php:30
+msgid "No payment links configured yet. Add a Whop and a Paymento link in includes/class-donate.php."
+msgstr "Платіжні посилання ще не налаштовані. Додайте посилання Whop і Paymento у includes/class-donate.php."
+
+#: admin/views/users-list.php:66
+msgid "No users found."
+msgstr "Користувачів не знайдено."
+
+#: admin/class-admin.php:202
+msgid "Nobody (users opt in themselves)"
+msgstr "Ніхто (користувачі вмикають самі)"
+
+#: admin/class-admin.php:294
+msgid "Not today"
+msgstr "Не сьогодні"
+
+#: admin/class-profile.php:48 admin/views/methods.php:70 admin/views/users-list.php:90
+msgid "Off"
+msgstr "Вимкнено"
+
+#: admin/class-profile.php:45 admin/views/methods.php:69 admin/views/users-list.php:92
+msgid "On"
+msgstr "Увімкнено"
+
+#: admin/views/methods.php:134
+msgid "Open in authenticator app"
+msgstr "Відкрити в застосунку-аутентифікаторі"
+
+#: admin/class-profile.php:56
+msgid "Open two-factor settings"
+msgstr "Відкрити налаштування двофакторки"
+
+#: admin/views/dev-page.php:160
+msgid "Paste this into ChatGPT, Claude or any coding assistant, add your task at the end, and it can write an integration without guessing at the API. The prompt already contains the functions, the hooks and the security rules."
+msgstr "Встав це в ChatGPT, Claude або інший код-асистент, допиши свою задачу в кінці — і він напише інтеграцію, не вгадуючи API. У промпті вже є функції, хуки та правила безпеки."
+
+#: includes/class-donate.php:37
+msgid "Paymento — crypto checkout"
+msgstr "Paymento — оплата криптовалютою"
+
+#: admin/views/settings-page.php:32
+msgid "Per-user setup lives in <a href=\"%s\">Kuba's 2FA → Users</a>; everyone can also manage their own account in Profile."
+msgstr "Налаштування для кожного користувача — у <a href=\"%s\">Kuba's 2FA → Користувачі</a>; кожен також може керувати своїм акаунтом у профілі."
+
+#: includes/class-donate.php:39
+msgid "Pick the coin and network on the Paymento page."
+msgstr "Виберіть монету й мережу на сторінці Paymento."
+
+#: includes/class-auth.php:207
+msgid "Please wait a minute before asking for another code."
+msgstr "Зачекайте хвилину, перш ніж просити новий код."
+
+#: admin/views/dev-page.php:158
+msgid "Prompt for an AI assistant"
+msgstr "Промпт для ШІ-асистента"
+
+#: admin/views/methods.php:128
+msgid "QR code with the setup key"
+msgstr "QR-код із ключем налаштування"
+
+#: admin/views/methods.php:210
+msgid "Remove everything"
+msgstr "Видалити все"
+
+#: admin/views/methods.php:181
+msgid "Replace password"
+msgstr "Замінити пароль"
+
+#: admin/views/users-list.php:57
+msgid "Role"
+msgstr "Роль"
+
+#: admin/views/dev-page.php:140
+msgid "Sanitize the submitted code, verify a nonce on your form, and rate-limit failures — exactly as you would for a password."
+msgstr "Санітизуйте надісланий код, перевіряйте nonce у своїй формі та обмежуйте кількість невдалих спроб — так само, як для пароля."
+
+#: admin/views/methods.php:32
+msgid "Saved. The method works from the next sign-in."
+msgstr "Збережено. Метод працюватиме з наступного входу."
+
+#: admin/views/methods.php:130
+msgid "Scan it with the app, or enter the key manually:"
+msgstr "Відскануйте застосунком або введіть ключ вручну:"
+
+#: admin/views/users-list.php:39
+msgid "Search"
+msgstr "Пошук"
+
+#: admin/views/users-list.php:37
+msgid "Search users"
+msgstr "Пошук користувачів"
+
+#: includes/class-auth.php:447
+msgid "Send a new email code"
+msgstr "Надіслати новий код на email"
+
+#: admin/class-admin.php:339
+msgid "Set it up on your profile"
+msgstr "Налаштувати у своєму профілі"
+
+#: admin/views/methods.php:149
+msgid "Set up authenticator app"
+msgstr "Налаштувати застосунок-аутентифікатор"
+
+#: admin/class-admin.php:113 admin/class-admin.php:114 admin/class-admin.php:353 admin/views/users-list.php:27
+msgid "Settings"
+msgstr "Налаштування"
+
+#: admin/views/methods.php:37
+msgid "Setup cancelled. Nothing was changed."
+msgstr "Налаштування скасовано. Нічого не змінено."
+
+#: admin/views/methods.php:178 providers/class-static-provider.php:31
+msgid "Static password"
+msgstr "Статичний пароль"
+
+#: admin/class-profile.php:42
+msgid "Status"
+msgstr "Статус"
+
+#: admin/class-admin.php:122 admin/class-admin.php:123 admin/class-admin.php:373
+msgid "Support"
+msgstr "Підтримка"
+
+#: admin/views/donate-page.php:22
+msgid "Support Kuba's 2FA"
+msgstr "Підтримати Kuba's 2FA"
+
+#: admin/views/methods.php:38
+msgid "That code did not match. Check the time on the phone and try again."
+msgstr "Код не збігся. Перевірте час на телефоні та спробуйте ще раз."
+
+#: includes/class-auth.php:156
+msgid "That code did not work. Try again."
+msgstr "Код не підійшов. Спробуйте ще раз."
+
+#: includes/class-auth.php:211
+msgid "The email code could not be sent. Use another method."
+msgstr "Не вдалося надіслати код на email. Скористайтеся іншим методом."
+
+#: admin/views/donate-page.php:25
+msgid "The plugin is free: no pro version, no locked features. If it saved you some time, you can chip in."
+msgstr "Плагін безкоштовний: без pro-версії та закритих функцій. Якщо він зекономив вам час, можете віддячити."
+
+#: admin/views/methods.php:41
+msgid "The setup key expired. Start again."
+msgstr "Ключ налаштування прострочено. Почніть знову."
+
+#: admin/views/methods.php:39
+msgid "The static password must be at least 8 characters."
+msgstr "Статичний пароль має містити щонайменше 8 символів."
+
+#: includes/class-auth.php:51
+msgid "The two-factor step expired. Sign in again."
+msgstr "Крок двофакторної перевірки прострочено. Увійдіть знову."
+
+#: admin/views/methods.php:95
+msgid "This browser is trusted: it skips the code for 90 days after a successful check."
+msgstr "Цей браузер довірений: він пропускає код 90 днів після успішної перевірки."
+
+#: admin/views/methods.php:43
+msgid "This browser will be asked for a code on the next sign-in."
+msgstr "Наступного разу цей браузер попросить код."
+
+#: admin/views/methods.php:40
+msgid "This user has no valid email address."
+msgstr "У цього користувача немає дійсної адреси email."
+
+#: admin/views/methods.php:42
+msgid "Tick the confirmation box before removing everything."
+msgstr "Позначте поле підтвердження, перш ніж видаляти все."
+
+#: includes/class-auth.php:52
+msgid "Too many incorrect codes. Sign in again."
+msgstr "Забагато неправильних кодів. Увійдіть знову."
+
+#: admin/views/dev-page.php:143
+msgid "Trusted devices"
+msgstr "Довірені пристрої"
+
+#: admin/views/methods.php:115 admin/views/methods.php:166 admin/views/methods.php:185
+msgid "Turn off"
+msgstr "Вимкнути"
+
+#: admin/views/methods.php:219
+msgid "Turn off 2FA and clear data"
+msgstr "Вимкнути 2FA та очистити дані"
+
+#: admin/views/methods.php:211
+msgid "Turns 2FA off for this user and deletes backup codes. Use it when a phone is lost."
+msgstr "Вимикає 2FA для цього користувача та видаляє резервні коди. Використовуйте, якщо телефон втрачено."
+
+#: admin/views/dev-page.php:131
+msgid "Two helpers read the state without touching meta keys directly."
+msgstr "Два хелпери читають стан, не звертаючись до meta-ключів напряму."
+
+#: admin/class-admin.php:141 admin/class-admin.php:142 admin/class-profile.php:38 admin/views/methods.php:74 admin/views/users-list.php:25
+msgid "Two-factor authentication"
+msgstr "Двофакторна автентифікація"
+
+#: includes/class-auth.php:409
+msgid "Two-factor verification"
+msgstr "Двофакторна перевірка"
+
+#: admin/views/methods.php:44
+msgid "Unknown action."
+msgstr "Невідома дія."
+
+#: admin/views/methods.php:170
+msgid "Use email codes"
+msgstr "Використовувати коди на email"
+
+#: admin/views/methods.php:181
+msgid "Use static password"
+msgstr "Використовувати статичний пароль"
+
+#: admin/views/users-list.php:56
+msgid "User"
+msgstr "Користувач"
+
+#: admin/class-admin.php:393 admin/class-manager.php:43
+msgid "User not found."
+msgstr "Користувача не знайдено."
+
+#: admin/class-admin.php:104 admin/class-admin.php:105
+msgid "Users"
+msgstr "Користувачі"
+
+#: admin/class-admin.php:222
+msgid "Users in this group get a reminder until they set up 2FA. Nobody is locked out for a missing setup — only for a missing code once 2FA is on."
+msgstr "Користувачі цієї групи отримують нагадування, доки не налаштують 2FA. Нікого не блокуємо через відсутнє налаштування — лише через відсутній код, коли 2FA вже увімкнено."
+
+#: includes/class-auth.php:429
+msgid "Verification code"
+msgstr "Код підтвердження"
+
+#: includes/class-auth.php:438
+msgid "Verify"
+msgstr "Підтвердити"
+
+#: includes/class-auth.php:216
+msgid "We emailed a code to %s."
+msgstr "Ми надіслали код на %s."
+
+#: admin/class-admin.php:180
+msgid "Who should enable 2FA"
+msgstr "Кому вмикати 2FA"
+
+#: includes/class-donate.php:31
+msgid "Whop — card checkout"
+msgstr "Whop — оплата карткою"
+
+#: admin/views/methods.php:216
+msgid "Yes, remove all methods"
+msgstr "Так, видалити всі методи"
+
+#: admin/class-manager.php:47
+msgid "You are not allowed to do that."
+msgstr "Вам не дозволено це робити."
+
+#: admin/class-admin.php:337
+msgid "Your site recommends two-factor authentication. It takes about a minute to set up."
+msgstr "Ваш сайт рекомендує двофакторну автентифікацію. Налаштування займає близько хвилини."
+
+#: includes/class-mailer.php:59
+msgid "Your verification code: %1$s\n\nIt expires in %2$d minutes. If you did not try to sign in to %3$s, change your password now."
+msgstr "Ваш код підтвердження: %1$s\n\nВін дійсний %2$d хвилин. Якщо ви не намагалися увійти до %3$s, негайно змініть пароль."
+
+#: includes/class-mailer.php:53
+msgid "[%s] Your sign-in code"
+msgstr "[%s] Код для входу"
+
+#: includes/class-auth.php:420
+msgid "a backup code"
+msgstr "резервний код"
+
+#: admin/views/dev-page.php:171
+msgid "after a successful code check."
+msgstr "після успішної перевірки коду."
+
+#: admin/views/methods.php:84
+msgid "each works once, keep them offline. They are shown only now."
+msgstr "кожен працює один раз, зберігайте їх офлайн. Вони показуються лише зараз."
+
+#: admin/views/dev-page.php:175
+msgid "filter the list of second-factor providers."
+msgstr "фільтр списку провайдерів другого фактора."
+
+#: admin/views/dev-page.php:176
+msgid "filter the trusted-device window in days."
+msgstr "фільтр вікна довіри до пристрою в днях."
+
+#: admin/class-admin.php:292
+msgid "free, no pro tier, no locked features. If it saved you a support ticket, you can chip in."
+msgstr "безкоштовний, без pro-рівня та закритих функцій. Якщо він зекономив вам звернення в підтримку, можете віддячити."
+
+#: providers/class-totp-provider.php:30
+msgid "the code from your authenticator app"
+msgstr "код із застосунку-аутентифікатора"
+
+#: providers/class-email-provider.php:30
+msgid "the code we emailed you"
+msgstr "код, який ми надіслали на email"
+
+#: admin/views/dev-page.php:174
+msgid "when a browser is remembered."
+msgstr "коли браузер запам'ятовується."
+
+#: admin/views/dev-page.php:173
+msgid "when a method is turned off, or \"all\"."
+msgstr "коли метод вимикають, або \"all\"."
+
+#: admin/views/dev-page.php:172
+msgid "when a method is turned on."
+msgstr "коли метод увімкнено."
+
+#: providers/class-static-provider.php:35
+msgid "your static password"
+msgstr "ваш статичний пароль"
+
