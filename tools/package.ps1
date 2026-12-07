@@ -37,7 +37,7 @@ New-Item -ItemType Directory -Force $target | Out-Null
 
 Get-ChildItem $plugin -Force | Copy-Item -Destination $target -Recurse -Force
 
-foreach ($exclude in @('.git', 'tools', 'assets-src', 'node_modules', 'vendor')) {
+foreach ($exclude in @('.git', '.gitignore', 'tools', 'assets-src', 'node_modules', 'vendor')) {
     $path = Join-Path $target $exclude
     if (Test-Path $path) {
         Remove-Item $path -Recurse -Force
