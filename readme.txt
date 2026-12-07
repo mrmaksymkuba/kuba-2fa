@@ -1,4 +1,4 @@
-=== SecondSeal – Two-Factor Authentication for WordPress ===
+=== SecondSeal – Two-Factor Authentication ===
 Contributors: mrmaksymkuba
 Tags: two-factor authentication, 2fa, totp, login security, email code
 Requires at least: 6.5

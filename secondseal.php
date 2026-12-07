@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       SecondSeal – Two-Factor Authentication for WordPress
+ * Plugin Name:       SecondSeal – Two-Factor Authentication
  * Description:       Two-factor authentication for WordPress: authenticator app, email code and static password, with backup codes.
  * Version:           0.1.2
  * Requires at least: 6.5
