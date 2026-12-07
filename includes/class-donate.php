@@ -6,12 +6,12 @@
  * URLs — provider pages that handle the payment themselves, so the plugin
  * never touches card data or wallet keys. An empty url hides the entry.
  *
- * @package Kuba2FA
+ * @package SecondSeal
  */
 
 declare( strict_types=1 );
 
-namespace Kuba2FA;
+namespace SecondSeal;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -28,15 +28,15 @@ final class Donate {
 			array(
 				array(
 					'group' => 'card',
-					'label' => __( 'Whop — card checkout', 'kuba-2fa' ),
+					'label' => __( 'Whop — card checkout', 'secondseal' ),
 					'url'   => 'https://whop.com/checkout/plan_N4x038yVlNJHg',
-					'note'  => __( 'Apple Pay and Google Pay usually work there too.', 'kuba-2fa' ),
+					'note'  => __( 'Apple Pay and Google Pay usually work there too.', 'secondseal' ),
 				),
 				array(
 					'group' => 'crypto',
-					'label' => __( 'Paymento — crypto checkout', 'kuba-2fa' ),
+					'label' => __( 'Paymento — crypto checkout', 'secondseal' ),
 					'url'   => 'https://app.paymento.io/payment-link/56d52dd8b871423ca7d33ea99f957b64',
-					'note'  => __( 'Pick the coin and network on the Paymento page.', 'kuba-2fa' ),
+					'note'  => __( 'Pick the coin and network on the Paymento page.', 'secondseal' ),
 				),
 			)
 		);

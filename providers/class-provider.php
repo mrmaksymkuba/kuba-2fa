@@ -2,14 +2,14 @@
 /**
  * Base class for second-factor methods.
  *
- * @package Kuba2FA
+ * @package SecondSeal
  */
 
 declare( strict_types=1 );
 
-namespace Kuba2FA\Providers;
+namespace SecondSeal\Providers;
 
-use Kuba2FA\User;
+use SecondSeal\User;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

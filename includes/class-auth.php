@@ -5,12 +5,12 @@
  * The pending login lives in a short-lived transient + HttpOnly cookie.
  * No secret ever travels in a URL, and the step expires after 5 minutes.
  *
- * @package Kuba2FA
+ * @package SecondSeal
  */
 
 declare( strict_types=1 );
 
-namespace Kuba2FA;
+namespace SecondSeal;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -23,7 +23,7 @@ final class Auth {
 	/**
 	 * Remembers a browser that already passed the second factor.
 	 */
-	public const TRUST_COOKIE = 'kuba2fa_trusted';
+	public const TRUST_COOKIE = 'secondseal_trusted';
 
 	private const TTL       = 300;
 	private const MAX_TRIES = 5;
@@ -105,8 +105,8 @@ final class Auth {
 		}
 
 		return new \WP_Error(
-			'kuba2fa_xmlrpc_2fa',
-			__( 'This account uses two-factor authentication. Sign in through the login form, or use an application password.', 'kuba-2fa' ),
+			'secondseal_xmlrpc_2fa',
+			__( 'This account uses two-factor authentication. Sign in through the login form, or use an application password.', 'secondseal' ),
 			array( 'status' => 403 )
 		);
 	}
@@ -123,8 +123,8 @@ final class Auth {
 		$flag = sanitize_key( wp_unslash( $_GET['twofactor'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 		$notices = array(
-			'expired'  => __( 'The two-factor step expired. Sign in again.', 'kuba-2fa' ),
-			'too_many' => __( 'Too many incorrect codes. Sign in again.', 'kuba-2fa' ),
+			'expired'  => __( 'The two-factor step expired. Sign in again.', 'secondseal' ),
+			'too_many' => __( 'Too many incorrect codes. Sign in again.', 'secondseal' ),
 		);
 
 		if ( ! isset( $notices[ $flag ] ) ) {
@@ -140,10 +140,10 @@ final class Auth {
 		}
 
 		wp_enqueue_style(
-			'twofactor-wp-login',
-			KUBA2FA_URL . 'assets/login.css',
+			'secondseal-login',
+			SECONDSEAL_URL . 'assets/login.css',
 			array(),
-			KUBA2FA_VERSION
+			SECONDSEAL_VERSION
 		);
 	}
 
@@ -170,7 +170,7 @@ final class Auth {
 		$token = self::create_pending( $user );
 
 		if ( '' === $token ) {
-			return new \WP_Error( 'twofactor_error', __( 'Could not start the two-factor check. Please try again.', 'kuba-2fa' ) );
+			return new \WP_Error( 'twofactor_error', __( 'Could not start the two-factor check. Please try again.', 'secondseal' ) );
 		}
 
 		self::set_cookie( $token );
@@ -228,7 +228,7 @@ final class Auth {
 			}
 
 			set_transient( self::pending_key( $token ), $pending, self::TTL );
-			$error = __( 'That code did not work. Try again.', 'kuba-2fa' );
+			$error = __( 'That code did not work. Try again.', 'secondseal' );
 		}
 
 		self::render_page( $user, $error, $email_note );
@@ -247,7 +247,7 @@ final class Auth {
 		foreach ( Providers::enabled_for( $user_id ) as $provider ) {
 			if ( $provider->accepts( $code ) && $provider->verify( $user_id, $code ) ) {
 				/** Fires after a successful second-factor check. */
-				do_action( 'kuba2fa_verified', $user_id, $provider->slug() );
+				do_action( 'secondseal_verified', $user_id, $provider->slug() );
 
 				return true;
 			}
@@ -255,7 +255,7 @@ final class Auth {
 
 		if ( User::consume_backup_code( $user_id, $code ) ) {
 			/** Fires after a successful second-factor check. */
-			do_action( 'kuba2fa_verified', $user_id, 'backup' );
+			do_action( 'secondseal_verified', $user_id, 'backup' );
 
 			return true;
 		}
@@ -279,16 +279,16 @@ final class Auth {
 		$sent = Mailer::send( $user, $resend );
 
 		if ( $resend && ! $sent ) {
-			return __( 'Please wait a minute before asking for another code.', 'kuba-2fa' );
+			return __( 'Please wait a minute before asking for another code.', 'secondseal' );
 		}
 
 		if ( ! $sent ) {
-			return __( 'The email code could not be sent. Use another method.', 'kuba-2fa' );
+			return __( 'The email code could not be sent. Use another method.', 'secondseal' );
 		}
 
 		return sprintf(
 			/* translators: %s: masked email address. */
-			__( 'We emailed a code to %s.', 'kuba-2fa' ),
+			__( 'We emailed a code to %s.', 'secondseal' ),
 			Mailer::mask_email( (string) $user->user_email )
 		);
 	}
@@ -414,14 +414,14 @@ final class Auth {
 	}
 
 	private static function remember_device( \WP_User $user ): void {
-		$days    = max( 1, (int) apply_filters( 'kuba2fa_trust_days', self::TRUST_DAYS ) );
+		$days    = max( 1, (int) apply_filters( 'secondseal_trust_days', self::TRUST_DAYS ) );
 		$expires = time() + $days * DAY_IN_SECONDS;
 		$value   = $user->ID . '|' . $expires . '|' . self::trust_mac( (int) $user->ID, $expires, (string) $user->user_pass );
 
 		self::cookie( self::TRUST_COOKIE, $value, $expires );
 
 		/** Fires when a browser is remembered for the trust period. */
-		do_action( 'kuba2fa_device_trusted', (int) $user->ID, $expires );
+		do_action( 'secondseal_device_trusted', (int) $user->ID, $expires );
 	}
 
 	/**
@@ -435,7 +435,7 @@ final class Auth {
 		return hash_hmac(
 			'sha256',
 			$user_id . '|' . $expires,
-			wp_salt( 'auth' ) . '|kuba2fa-trust|' . $password_hash
+			wp_salt( 'auth' ) . '|secondseal-trust|' . $password_hash
 		);
 	}
 
@@ -481,27 +481,27 @@ final class Auth {
 		$endpoint = add_query_arg( 'step', 'verify', wp_login_url() );
 		$wp_error = '' === $error ? null : new \WP_Error( 'twofactor_failed', $error );
 
-		login_header( __( 'Two-factor verification', 'kuba-2fa' ), '', $wp_error );
+		login_header( __( 'Two-factor verification', 'secondseal' ), '', $wp_error );
 
 		?>
 		<form name="twofactorform" id="loginform" method="post" action="<?php echo esc_url( $endpoint ); ?>">
-			<p class="twofactor-intro"><?php esc_html_e( 'Finish signing in with one of these:', 'kuba-2fa' ); ?></p>
+			<p class="twofactor-intro"><?php esc_html_e( 'Finish signing in with one of these:', 'secondseal' ); ?></p>
 
 			<?php if ( array() !== Providers::enabled_for( (int) $user->ID ) ) : ?>
 				<ul class="twofactor-methods">
 					<?php foreach ( Providers::enabled_for( (int) $user->ID ) as $provider ) : ?>
 						<li><?php echo esc_html( $provider->hint() ); ?></li>
 					<?php endforeach; ?>
-					<li><?php esc_html_e( 'a backup code', 'kuba-2fa' ); ?></li>
+					<li><?php esc_html_e( 'a backup code', 'secondseal' ); ?></li>
 				</ul>
 			<?php endif; ?>
 
 			<p class="twofactor-note">
-				<?php esc_html_e( 'After a successful check this browser is trusted for 90 days.', 'kuba-2fa' ); ?>
+				<?php esc_html_e( 'After a successful check this browser is trusted for 90 days.', 'secondseal' ); ?>
 			</p>
 
 			<p>
-				<label for="twofactor_code"><?php esc_html_e( 'Verification code', 'kuba-2fa' ); ?></label>
+				<label for="twofactor_code"><?php esc_html_e( 'Verification code', 'secondseal' ); ?></label>
 				<input type="text" name="twofactor_code" id="twofactor_code" class="input" value="" size="20" autocomplete="one-time-code" autofocus />
 			</p>
 
@@ -510,16 +510,16 @@ final class Auth {
 			<?php endif; ?>
 
 			<p class="submit">
-				<input type="submit" name="wp-submit" id="wp-submit" class="button button-primary button-large" value="<?php esc_attr_e( 'Verify', 'kuba-2fa' ); ?>" />
+				<input type="submit" name="wp-submit" id="wp-submit" class="button button-primary button-large" value="<?php esc_attr_e( 'Verify', 'secondseal' ); ?>" />
 			</p>
 		</form>
 
 		<p id="nav">
-			<a href="<?php echo esc_url( wp_login_url() ); ?>"><?php esc_html_e( 'Back to log in', 'kuba-2fa' ); ?></a>
+			<a href="<?php echo esc_url( wp_login_url() ); ?>"><?php esc_html_e( 'Back to log in', 'secondseal' ); ?></a>
 			<?php if ( '' !== $email_note && false !== strpos( $email_note, '@' ) ) : ?>
 				|
 				<a href="<?php echo esc_url( add_query_arg( array( 'step' => 'verify', 'resend' => '1' ), wp_login_url() ) ); ?>">
-					<?php esc_html_e( 'Send a new email code', 'kuba-2fa' ); ?>
+					<?php esc_html_e( 'Send a new email code', 'secondseal' ); ?>
 				</a>
 			<?php endif; ?>
 		</p>

@@ -6,12 +6,12 @@
  * hand an attacker working 2FA codes. AES-256-GCM with a key derived from
  * the site salt, authenticated so tampering is detected.
  *
- * @package Kuba2FA
+ * @package SecondSeal
  */
 
 declare( strict_types=1 );
 
-namespace Kuba2FA;
+namespace SecondSeal;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -74,6 +74,6 @@ final class Crypto {
 	}
 
 	private static function key(): string {
-		return hash( 'sha256', wp_salt( 'auth' ) . '|kuba-2fa', true );
+		return hash( 'sha256', wp_salt( 'auth' ) . '|secondseal', true );
 	}
 }

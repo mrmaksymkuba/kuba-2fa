@@ -2,7 +2,7 @@
 /**
  * Runs when the plugin is deleted from the Plugins screen.
  *
- * @package Kuba2FA
+ * @package SecondSeal
  */
 
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
@@ -20,7 +20,6 @@ $twofactor_wp_meta = array(
 	'_twofactor_wp_pending_secret',
 	'_twofactor_wp_enabled',
 	'_twofactor_wp_donate_hidden',
-	'_twofactor_wp_donate_notice',
 );
 
 foreach ( $twofactor_wp_meta as $twofactor_wp_key ) {

@@ -1,10 +1,10 @@
-=== Kuba's 2FA – TOTP, Email OTP, Static OTP ===
+=== SecondSeal – Two-Factor Authentication for WordPress ===
 Contributors: mrmaksymkuba
 Tags: two-factor authentication, 2fa, totp, login security, email code
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.1.1
+Stable tag: 0.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Two-factor authentication for WordPress with three methods: authenticator app, e
 
 == Description ==
 
-Kuba's 2FA adds a second login step. Each user can turn on one or several methods, and any enabled method works at sign-in; backup codes always work as a fallback.
+SecondSeal adds a second login step. Each user can turn on one or several methods, and any enabled method works at sign-in; backup codes always work as a fallback.
 
 = Methods =
 
@@ -31,19 +31,17 @@ Kuba's 2FA adds a second login step. Each user can turn on one or several method
 
 = Admin =
 
-Kuba's 2FA → Users is a searchable list of every account with its current 2FA state, method and backup-code count. Click a user to open their screen: enable or reset any method, regenerate codes, or wipe everything when a phone is lost.
+SecondSeal → Users is a searchable list of every account with its current 2FA state, method and backup-code count. Click a user to open their screen: enable or reset any method, regenerate codes, or wipe everything when a phone is lost.
 
 Settings → who should enable 2FA (nobody, administrators, everyone). That only controls a reminder; nobody is locked out for not having set 2FA up.
 
 = Support =
 
-The plugin is free with no pro version and no locked features. If it saved you time, Kuba's 2FA → Support shows two buttons: Card (Whop checkout) and Crypto (Paymento payment link). Both are plain links to the provider; no card data or wallet keys ever touch the site.
+The plugin is free with no pro version and no locked features. If it saved you time, SecondSeal → Support shows two buttons: Card (Whop checkout) and Crypto (Paymento payment link). Both are plain links to the provider; no card data or wallet keys ever touch the site.
 
-It then appears in exactly two quiet places: a single dismissible bar on this plugin's own screens, and a "Support" link in the plugin row. One click on × hides the bar for 90 days. No popups, no countdowns, no dashboard widgets, and nothing anywhere else in wp-admin.
+It then appears in exactly two quiet places: a single dismissible bar on this plugin's own screens, and a "Support" link in the plugin row. One click on × hides the bar for 90 days. No popups, no dashboard widgets, and nothing anywhere else in wp-admin.
 
-On other admin screens, administrators see one short notice with a Donate button — at most once per day, with a "Not today" link that silences it until tomorrow.
-
-The bar links to a Support page (Kuba's 2FA → Support) with two options: Whop for card payments and Paymento for crypto. Both are plain links to the provider's checkout, so no card data ever touches the site.
+The bar links to a Support page (SecondSeal → Support) with two options: Whop for card payments and Paymento for crypto. Both are plain links to the provider's checkout, so no card data ever touches the site.
 
 == Installation ==
 
@@ -55,13 +53,13 @@ The bar links to a Support page (Kuba's 2FA → Support) with two options: Whop 
 
 The second-factor check is reusable in your own theme, plugin, custom login form or REST endpoint:
 
-* `kuba2fa_is_enabled( $user_id )` — does the user have a ready method.
-* `kuba2fa_methods( $user_id )` — labels of the enabled methods.
-* `kuba2fa_check_code( $user_id, $code )` — verifies TOTP, email code, static password or a backup code, with replay protection.
-* `kuba2fa_send_email_code( $user )` — sends a fresh email code.
-* `kuba2fa_trust_device( $user )` / `kuba2fa_forget_device()` — manage the 90-day browser trust.
+* `secondseal_is_enabled( $user_id )` — does the user have a ready method.
+* `secondseal_methods( $user_id )` — labels of the enabled methods.
+* `secondseal_check_code( $user_id, $code )` — verifies TOTP, email code, static password or a backup code, with replay protection.
+* `secondseal_send_email_code( $user )` — sends a fresh email code.
+* `secondseal_trust_device( $user )` / `secondseal_forget_device()` — manage the 90-day browser trust.
 
-Hooks: `kuba2fa_verified`, `kuba2fa_user_enabled`, `kuba2fa_user_disabled`, `kuba2fa_device_trusted`. Filters: `kuba2fa_providers` (add your own second factor), `kuba2fa_trust_days`.
+Hooks: `secondseal_verified`, `secondseal_user_enabled`, `secondseal_user_disabled`, `secondseal_device_trusted`. Filters: `secondseal_providers` (add your own second factor), `secondseal_trust_days`.
 
 Full snippets live in 2FA with WP → For Developers and in README.md.
 
@@ -69,7 +67,7 @@ Full snippets live in 2FA with WP → For Developers and in README.md.
 
 = What if I lose my phone? =
 
-Use a backup code. If those are gone too, an administrator can reset the account in Kuba's 2FA → Users.
+Use a backup code. If those are gone too, an administrator can reset the account in SecondSeal → Users.
 
 = Is it translatable? =
 
@@ -88,6 +86,11 @@ No. The TOTP secret is encrypted before it is written to user meta.
 Some sites have no reliable email and users without phones. It is opt-in per user, and the UI states plainly that it is the weakest method.
 
 == Changelog ==
+
+= 0.1.2 =
+* Renamed to SecondSeal.
+* Removed the bundled translation files; translations are now handled through translate.wordpress.org.
+* Removed the daily donation notice. The dismissible bar on the plugin's own screens remains.
 
 = 0.1.1 =
 * Security: password authentication over XML-RPC is now refused for accounts with 2FA enabled. Application passwords and the normal login form are unchanged.

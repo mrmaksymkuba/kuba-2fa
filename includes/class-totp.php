@@ -2,12 +2,12 @@
 /**
  * TOTP (RFC 6238) and Base32 helpers.
  *
- * @package Kuba2FA
+ * @package SecondSeal
  */
 
 declare( strict_types=1 );
 
-namespace Kuba2FA;
+namespace SecondSeal;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

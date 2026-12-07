@@ -2,10 +2,10 @@
 /**
  * Settings page markup.
  *
- * @package Kuba2FA
+ * @package SecondSeal
  */
 
-use Kuba2FA\Admin\Admin;
+use SecondSeal\Admin\Admin;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<form action="<?php echo esc_url( admin_url( 'options.php' ) ); ?>" method="post">
 		<?php
 		settings_fields( 'twofactor_wp' );
-		do_settings_sections( 'twofactor-wp-settings' );
+		do_settings_sections( 'secondseal-settings' );
 		submit_button();
 		?>
 	</form>
@@ -29,8 +29,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 		echo wp_kses_post(
 			sprintf(
 				/* translators: %s: link to the users screen of this plugin. */
-				__( 'Per-user setup lives in <a href="%s">Kuba\'s 2FA → Users</a>; everyone can also manage their own account in Profile.', 'kuba-2fa' ),
-				esc_url( admin_url( 'admin.php?page=twofactor-wp' ) )
+				__( 'Per-user setup lives in <a href="%s">SecondSeal → Users</a>; everyone can also manage their own account in Profile.', 'secondseal' ),
+				esc_url( admin_url( 'admin.php?page=secondseal' ) )
 			)
 		);
 		?>

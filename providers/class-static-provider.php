@@ -6,14 +6,14 @@
  * never rotates), but it is the only option that needs no app and no email
  * delivery — which is exactly why it is here. Stored as a bcrypt hash.
  *
- * @package Kuba2FA
+ * @package SecondSeal
  */
 
 declare( strict_types=1 );
 
-namespace Kuba2FA\Providers;
+namespace SecondSeal\Providers;
 
-use Kuba2FA\User;
+use SecondSeal\User;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -28,11 +28,11 @@ final class Static_Provider extends Provider {
 	}
 
 	public function label(): string {
-		return __( 'Static password', 'kuba-2fa' );
+		return __( 'Static password', 'secondseal' );
 	}
 
 	public function hint(): string {
-		return __( 'your static password', 'kuba-2fa' );
+		return __( 'your static password', 'secondseal' );
 	}
 
 	public function is_configured( int $user_id ): bool {

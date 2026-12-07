@@ -2,12 +2,12 @@
 /**
  * Activation and deactivation routines.
  *
- * @package Kuba2FA
+ * @package SecondSeal
  */
 
 declare( strict_types=1 );
 
-namespace Kuba2FA;
+namespace SecondSeal;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

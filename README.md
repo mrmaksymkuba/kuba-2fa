@@ -1,4 +1,4 @@
-<h1 align="center">Kuba's 2FA</h1>
+<h1 align="center">SecondSeal</h1>
 
 <p align="center"><em>TOTP · Email OTP · Static OTP</em></p>
 
@@ -11,12 +11,12 @@ No external services. No telemetry. No pro tier.
   <a href="https://wordpress.org/"><img alt="WordPress 6.5+" src="https://img.shields.io/badge/WordPress-6.5%2B-21759b?logo=wordpress&logoColor=white"></a>
   <a href="https://www.php.net/"><img alt="PHP 7.4+" src="https://img.shields.io/badge/PHP-7.4%2B-777bb4?logo=php&logoColor=white"></a>
   <a href="LICENSE"><img alt="GPL-2.0-or-later" src="https://img.shields.io/badge/license-GPL--2.0--or--later-blue"></a>
-  <a href="https://github.com/mrmaksymkuba/kuba-2fa/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/mrmaksymkuba/kuba-2fa"></a>
+  <a href="https://github.com/mrmaksymkuba/secondseal/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/mrmaksymkuba/secondseal"></a>
 </p>
 
 A second login step that actually fits the site: three interchangeable methods, backup codes, encrypted secrets, and a small public API so a theme or another plugin can reuse the check.
 
-> **Status:** submitted to the WordPress.org plugin directory and awaiting review. The SVN version will appear at `wordpress.org/plugins/kuba-2fa/` once approved.
+> **Status:** submitted to the WordPress.org plugin directory and awaiting review. The SVN version will appear at `wordpress.org/plugins/secondseal/` once approved.
 
 ## Why another 2FA plugin?
 
@@ -57,49 +57,49 @@ A second login step that actually fits the site: three interchangeable methods, 
 **Manual**
 
 ```bash
-git clone https://github.com/mrmaksymkuba/kuba-2fa.git wp-content/plugins/kuba-2fa
+git clone https://github.com/mrmaksymkuba/secondseal.git wp-content/plugins/secondseal
 ```
 
-Then activate the plugin and open **Kuba's 2FA → Users** to see every account at a glance.
+Then activate the plugin and open **SecondSeal → Users** to see every account at a glance.
 
 ## For developers
 
 The check is reusable — a custom login form, a membership area, a REST endpoint or a WooCommerce gate.
 
 ```php
-if ( kuba2fa_is_enabled( $user_id ) ) {
+if ( secondseal_is_enabled( $user_id ) ) {
 	// At least one method is ready.
 }
 
-$labels = kuba2fa_methods( $user_id );
+$labels = secondseal_methods( $user_id );
 
 // After your own password check:
-if ( ! kuba2fa_check_code( $user_id, $code ) ) {
+if ( ! secondseal_check_code( $user_id, $code ) ) {
 	return new WP_Error( 'two_factor', 'Enter a valid code.' );
 }
 ```
 
 | Function | Purpose |
 | --- | --- |
-| `kuba2fa_is_enabled( $user_id )` | Does the user have a ready second factor |
-| `kuba2fa_methods( $user_id )` | Labels of the enabled methods |
-| `kuba2fa_check_code( $user_id, $code )` | Verify TOTP, email code, static password or a backup code |
-| `kuba2fa_send_email_code( $user )` | Send a fresh email code |
-| `kuba2fa_trust_device( $user )` / `kuba2fa_forget_device()` | Manage the 90-day browser trust |
+| `secondseal_is_enabled( $user_id )` | Does the user have a ready second factor |
+| `secondseal_methods( $user_id )` | Labels of the enabled methods |
+| `secondseal_check_code( $user_id, $code )` | Verify TOTP, email code, static password or a backup code |
+| `secondseal_send_email_code( $user )` | Send a fresh email code |
+| `secondseal_trust_device( $user )` / `secondseal_forget_device()` | Manage the 90-day browser trust |
 
 **Hooks**
 
-- `kuba2fa_verified( $user_id, $method )`
-- `kuba2fa_user_enabled( $user_id, $method )`
-- `kuba2fa_user_disabled( $user_id, $method )`
-- `kuba2fa_device_trusted( $user_id, $expires )`
+- `secondseal_verified( $user_id, $method )`
+- `secondseal_user_enabled( $user_id, $method )`
+- `secondseal_user_disabled( $user_id, $method )`
+- `secondseal_device_trusted( $user_id, $expires )`
 
 **Filters**
 
-- `kuba2fa_providers` — register your own second factor by extending `Kuba2FA\Providers\Provider`.
-- `kuba2fa_trust_days` — change the trusted-device window.
+- `secondseal_providers` — register your own second factor by extending `SecondSeal\Providers\Provider`.
+- `secondseal_trust_days` — change the trusted-device window.
 
-The admin page **Kuba's 2FA → For Developers** contains copy-ready snippets, a provider skeleton, and a prompt you can hand to an AI coding assistant. More detail in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+The admin page **SecondSeal → For Developers** contains copy-ready snippets, a provider skeleton, and a prompt you can hand to an AI coding assistant. More detail in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## Security model
 

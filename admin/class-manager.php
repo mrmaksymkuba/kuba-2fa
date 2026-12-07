@@ -2,19 +2,19 @@
 /**
  * One handler for every method action, one shared UI for profile and admin.
  *
- * @package Kuba2FA
+ * @package SecondSeal
  */
 
 declare( strict_types=1 );
 
-namespace Kuba2FA\Admin;
+namespace SecondSeal\Admin;
 
-use Kuba2FA\Auth;
-use Kuba2FA\Providers;
-use Kuba2FA\Providers\Provider;
-use Kuba2FA\Providers\Static_Provider;
-use Kuba2FA\Totp;
-use Kuba2FA\User;
+use SecondSeal\Auth;
+use SecondSeal\Providers;
+use SecondSeal\Providers\Provider;
+use SecondSeal\Providers\Static_Provider;
+use SecondSeal\Totp;
+use SecondSeal\User;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -40,11 +40,11 @@ final class Manager {
 		$target = get_user_by( 'id', $target_id );
 
 		if ( ! $target instanceof \WP_User ) {
-			wp_die( esc_html__( 'User not found.', 'kuba-2fa' ), 404 );
+			wp_die( esc_html__( 'User not found.', 'secondseal' ), 404 );
 		}
 
 		if ( get_current_user_id() !== $target_id && ! current_user_can( 'edit_users' ) ) {
-			wp_die( esc_html__( 'You are not allowed to do that.', 'kuba-2fa' ), 403 );
+			wp_die( esc_html__( 'You are not allowed to do that.', 'secondseal' ), 403 );
 		}
 
 		$action  = isset( $_POST['twofactor_action'] ) ? sanitize_key( wp_unslash( $_POST['twofactor_action'] ) ) : '';
@@ -88,13 +88,13 @@ final class Manager {
 
 		if ( 'enabled' === $flag ) {
 			/** Fires when a method is turned on for a user. */
-			do_action( 'kuba2fa_user_enabled', (int) $target->ID, $method );
+			do_action( 'secondseal_user_enabled', (int) $target->ID, $method );
 		} elseif ( 'disabled' === $flag ) {
 			/** Fires when a method is turned off for a user. */
-			do_action( 'kuba2fa_user_disabled', (int) $target->ID, $method );
+			do_action( 'secondseal_user_disabled', (int) $target->ID, $method );
 		} elseif ( 'reset' === $flag ) {
 			/** Fires when every method is removed for a user. */
-			do_action( 'kuba2fa_user_disabled', (int) $target->ID, 'all' );
+			do_action( 'secondseal_user_disabled', (int) $target->ID, 'all' );
 		}
 
 		$this->redirect( $context, (int) $target->ID, $flag );
@@ -120,7 +120,7 @@ final class Manager {
 			? sanitize_key( wp_unslash( $_GET['twofactor'] ) ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			: '';
 
-		require KUBA2FA_DIR . 'admin/views/methods.php';
+		require SECONDSEAL_DIR . 'admin/views/methods.php';
 	}
 
 	private function enable( \WP_User $target, string $method ): string {
@@ -246,7 +246,7 @@ final class Manager {
 		if ( 'admin' === $context ) {
 			$url = add_query_arg(
 				array(
-					'page'      => 'twofactor-wp',
+					'page'      => 'secondseal',
 					'user'      => $user_id,
 					'twofactor' => $flag,
 				),
@@ -255,7 +255,7 @@ final class Manager {
 		} else {
 			$url = add_query_arg(
 				array(
-					'page'      => 'twofactor-wp-profile',
+					'page'      => 'secondseal-profile',
 					'twofactor' => $flag,
 				),
 				admin_url( 'profile.php' )

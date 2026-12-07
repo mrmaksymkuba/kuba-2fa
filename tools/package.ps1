@@ -6,11 +6,11 @@
 .DESCRIPTION
     Copies the plugin to a staging folder, drops everything that must not
     ship (git metadata, dev tools, translation caches), and zips it as
-    kuba-2fa/<version>.zip next to the plugin folder.
+    secondseal/<version>.zip next to the plugin folder.
 
 .EXAMPLE
     .\tools\package.ps1
-    .\tools\package.ps1 -Output C:\Temp\kuba-2fa-0.1.0.zip
+    .\tools\package.ps1 -Output C:\Temp\secondseal-0.1.0.zip
 #>
 param(
     [string]$Output
@@ -29,7 +29,7 @@ if (-not $Output) {
 }
 
 $version = (Select-String -Path (Join-Path $plugin "$slug.php") -Pattern 'Version:\s*([\d.]+)').Matches[0].Groups[1].Value
-$stage   = Join-Path ([System.IO.Path]::GetTempPath()) "kuba2fa-stage"
+$stage   = Join-Path ([System.IO.Path]::GetTempPath()) "secondseal-stage"
 $target  = Join-Path $stage $slug
 
 Remove-Item $stage -Recurse -Force -ErrorAction SilentlyContinue

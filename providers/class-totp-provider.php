@@ -2,15 +2,15 @@
 /**
  * TOTP provider.
  *
- * @package Kuba2FA
+ * @package SecondSeal
  */
 
 declare( strict_types=1 );
 
-namespace Kuba2FA\Providers;
+namespace SecondSeal\Providers;
 
-use Kuba2FA\Totp;
-use Kuba2FA\User;
+use SecondSeal\Totp;
+use SecondSeal\User;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -23,11 +23,11 @@ final class Totp_Provider extends Provider {
 	}
 
 	public function label(): string {
-		return __( 'Authenticator app (TOTP)', 'kuba-2fa' );
+		return __( 'Authenticator app (TOTP)', 'secondseal' );
 	}
 
 	public function hint(): string {
-		return __( 'the code from your authenticator app', 'kuba-2fa' );
+		return __( 'the code from your authenticator app', 'secondseal' );
 	}
 
 	public function accepts( string $code ): bool {

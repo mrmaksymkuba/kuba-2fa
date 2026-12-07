@@ -2,10 +2,10 @@
 /**
  * Donation page: two buttons, nothing else.
  *
- * @package Kuba2FA
+ * @package SecondSeal
  */
 
-use Kuba2FA\Donate;
+use SecondSeal\Donate;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -14,20 +14,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 $links = Donate::active();
 
 $labels = array(
-	'card'   => __( 'Card', 'kuba-2fa' ),
-	'crypto' => __( 'Crypto', 'kuba-2fa' ),
+	'card'   => __( 'Card', 'secondseal' ),
+	'crypto' => __( 'Crypto', 'secondseal' ),
 );
 ?>
 <div class="wrap twofactor-donate-page">
-	<h1><?php esc_html_e( 'Support Kuba\'s 2FA', 'kuba-2fa' ); ?></h1>
+	<h1><?php esc_html_e( 'Support SecondSeal', 'secondseal' ); ?></h1>
 
 	<p class="twofactor-lead">
-		<?php esc_html_e( 'The plugin is free: no pro version, no locked features. If it saved you some time, you can chip in.', 'kuba-2fa' ); ?>
+		<?php esc_html_e( 'The plugin is free: no pro version, no locked features. If it saved you some time, you can chip in.', 'secondseal' ); ?>
 	</p>
 
 	<?php if ( ! $links ) : ?>
 		<div class="notice notice-info inline">
-			<p><?php esc_html_e( 'No payment links configured yet. Add a Whop and a Paymento link in includes/class-donate.php.', 'kuba-2fa' ); ?></p>
+			<p><?php esc_html_e( 'No payment links configured yet. Add a Whop and a Paymento link in includes/class-donate.php.', 'secondseal' ); ?></p>
 		</div>
 	<?php else : ?>
 		<p class="twofactor-donate-actions">
@@ -40,8 +40,8 @@ $labels = array(
 	<?php endif; ?>
 
 	<p class="description">
-		<a href="<?php echo esc_url( admin_url( 'admin.php?page=twofactor-wp' ) ); ?>">
-			<?php esc_html_e( 'Back to Kuba\'s 2FA', 'kuba-2fa' ); ?>
+		<a href="<?php echo esc_url( admin_url( 'admin.php?page=secondseal' ) ); ?>">
+			<?php esc_html_e( 'Back to SecondSeal', 'secondseal' ); ?>
 		</a>
 	</p>
 </div>

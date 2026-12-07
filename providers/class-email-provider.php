@@ -2,15 +2,15 @@
 /**
  * Email one-time code provider.
  *
- * @package Kuba2FA
+ * @package SecondSeal
  */
 
 declare( strict_types=1 );
 
-namespace Kuba2FA\Providers;
+namespace SecondSeal\Providers;
 
-use Kuba2FA\Mailer;
-use Kuba2FA\User;
+use SecondSeal\Mailer;
+use SecondSeal\User;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -23,11 +23,11 @@ final class Email_Provider extends Provider {
 	}
 
 	public function label(): string {
-		return __( 'Email code', 'kuba-2fa' );
+		return __( 'Email code', 'secondseal' );
 	}
 
 	public function hint(): string {
-		return __( 'the code we emailed you', 'kuba-2fa' );
+		return __( 'the code we emailed you', 'secondseal' );
 	}
 
 	public function accepts( string $code ): bool {

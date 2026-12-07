@@ -2,12 +2,12 @@
 /**
  * Per-user storage: enabled methods, secrets, backup codes.
  *
- * @package Kuba2FA
+ * @package SecondSeal
  */
 
 declare( strict_types=1 );
 
-namespace Kuba2FA;
+namespace SecondSeal;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -152,6 +152,6 @@ final class User {
 	}
 
 	private static function hash_code( string $code ): string {
-		return hash_hmac( 'sha256', self::normalize_code( $code ), wp_salt( 'auth' ) . '|kuba-2fa-backup' );
+		return hash_hmac( 'sha256', self::normalize_code( $code ), wp_salt( 'auth' ) . '|secondseal-backup' );
 	}
 }

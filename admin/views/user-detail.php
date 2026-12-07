@@ -2,15 +2,15 @@
 /**
  * One user's 2FA screen.
  *
- * @package Kuba2FA
+ * @package SecondSeal
  *
  * @var \WP_User $target
  */
 
-use Kuba2FA\Admin\Admin;
-use Kuba2FA\Admin\Manager;
-use Kuba2FA\Providers;
-use Kuba2FA\User;
+use SecondSeal\Admin\Admin;
+use SecondSeal\Admin\Manager;
+use SecondSeal\Providers;
+use SecondSeal\User;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -24,13 +24,13 @@ $on     = array() !== $labels;
 		<?php
 		printf(
 			/* translators: %s: user display name. */
-			esc_html__( '2FA — %s', 'kuba-2fa' ),
+			esc_html__( '2FA — %s', 'secondseal' ),
 			esc_html( $target->display_name )
 		);
 		?>
 	</h1>
-	<a href="<?php echo esc_url( admin_url( 'admin.php?page=twofactor-wp' ) ); ?>" class="page-title-action">
-		<?php esc_html_e( 'All users', 'kuba-2fa' ); ?>
+	<a href="<?php echo esc_url( admin_url( 'admin.php?page=secondseal' ) ); ?>" class="page-title-action">
+		<?php esc_html_e( 'All users', 'secondseal' ); ?>
 	</a>
 
 	<hr class="wp-header-end" />
@@ -47,8 +47,8 @@ $on     = array() !== $labels;
 				<?php echo esc_html( implode( ', ', (array) $target->roles ) ); ?> ·
 				<?php
 				echo $on
-					? '<span class="twofactor-badge is-on">' . esc_html__( '2FA on', 'kuba-2fa' ) . '</span>'
-					: '<span class="twofactor-badge">' . esc_html__( '2FA off', 'kuba-2fa' ) . '</span>';
+					? '<span class="twofactor-badge is-on">' . esc_html__( '2FA on', 'secondseal' ) . '</span>'
+					: '<span class="twofactor-badge">' . esc_html__( '2FA off', 'secondseal' ) . '</span>';
 				?>
 			</p>
 			<?php if ( $on ) : ?>

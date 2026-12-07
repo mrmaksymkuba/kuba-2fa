@@ -2,17 +2,17 @@
 /**
  * Provider registry.
  *
- * @package Kuba2FA
+ * @package SecondSeal
  */
 
 declare( strict_types=1 );
 
-namespace Kuba2FA;
+namespace SecondSeal;
 
-use Kuba2FA\Providers\Email_Provider;
-use Kuba2FA\Providers\Provider;
-use Kuba2FA\Providers\Static_Provider;
-use Kuba2FA\Providers\Totp_Provider;
+use SecondSeal\Providers\Email_Provider;
+use SecondSeal\Providers\Provider;
+use SecondSeal\Providers\Static_Provider;
+use SecondSeal\Providers\Totp_Provider;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -37,7 +37,7 @@ final class Providers {
 			);
 
 			/** Allows integrations to register a custom second factor. */
-			$providers = (array) apply_filters( 'kuba2fa_providers', $providers );
+			$providers = (array) apply_filters( 'secondseal_providers', $providers );
 
 			self::$instances = array();
 

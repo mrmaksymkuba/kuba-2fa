@@ -67,7 +67,7 @@ def make_banner(logo, out_dir, base, width, height):
     title_font = load_font(int(height * 0.20))
     sub_font = load_font(int(height * 0.085))
 
-    title = "Kuba's 2FA"
+    title = "SecondSeal"
     subtitle = "TOTP  ·  Email OTP  ·  Static OTP"
 
     draw.text((text_x, int(height * 0.30)), title, font=title_font, fill=(255, 255, 255))

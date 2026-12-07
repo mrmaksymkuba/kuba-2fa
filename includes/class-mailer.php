@@ -2,12 +2,12 @@
 /**
  * Email one-time codes: sending, throttling, checking.
  *
- * @package Kuba2FA
+ * @package SecondSeal
  */
 
 declare( strict_types=1 );
 
-namespace Kuba2FA;
+namespace SecondSeal;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -50,13 +50,13 @@ final class Mailer {
 
 		$subject = sprintf(
 			/* translators: %s: site name. */
-			__( '[%s] Your sign-in code', 'kuba-2fa' ),
+			__( '[%s] Your sign-in code', 'secondseal' ),
 			wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES )
 		);
 
 		$body = sprintf(
 			/* translators: 1: verification code, 2: number of minutes, 3: site name. */
-			__( "Your verification code: %1\$s\n\nIt expires in %2\$d minutes. If you did not try to sign in to %3\$s, change your password now.", 'kuba-2fa' ),
+			__( "Your verification code: %1\$s\n\nIt expires in %2\$d minutes. If you did not try to sign in to %3\$s, change your password now.", 'secondseal' ),
 			$code,
 			(int) ( self::TTL / 60 ),
 			wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES )
@@ -127,6 +127,6 @@ final class Mailer {
 	}
 
 	private static function hash( string $code ): string {
-		return hash_hmac( 'sha256', $code, wp_salt( 'auth' ) . '|kuba-2fa-email' );
+		return hash_hmac( 'sha256', $code, wp_salt( 'auth' ) . '|secondseal-email' );
 	}
 }
